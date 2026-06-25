@@ -106,13 +106,13 @@ class TestMultimodalRecommendations:
     def test_low_alt_coverage_recommendation(self):
         mm = MultimodalResult(checked=True, total_images=10, images_with_alt=3, alt_coverage=0.3)
         recs = self._recs(mm)
-        assert any("alt text" in r for r in recs)
+        assert any("alt テキスト" in r for r in recs)
 
     def test_video_without_schema_and_transcript(self):
         mm = MultimodalResult(checked=True, has_video=True, video_count=1)
         recs = self._recs(mm)
         assert any("VideoObject" in r for r in recs)
-        assert any("transcript" in r for r in recs)
+        assert any("文字起こし" in r for r in recs)
 
     def test_clean_multimodal_adds_nothing(self):
         mm = MultimodalResult(

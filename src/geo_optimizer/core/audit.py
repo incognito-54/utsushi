@@ -125,64 +125,64 @@ def build_recommendations(
     # gap #2: X-Robots-Tag: noindex via HTTP header
     if getattr(meta, "x_robots_noindex", False):
         _critical.append(
-            f"CRITICAL: X-Robots-Tag: {meta.x_robots_tag} detected in HTTP response headers — "
-            "AI crawlers will skip this page entirely. Remove the header or set it to 'all'."
+            f"CRITICAL: HTTPレスポンスヘッダーに X-Robots-Tag: {meta.x_robots_tag} を検出 — "
+            "AIクローラーはこのページを完全にスキップします。ヘッダーを削除するか 'all' に設定してください。"
         )
     # gap #7: noai in meta robots
     if getattr(meta, "has_noai", False):
         _critical.append(
-            f"noai directive detected in meta robots ({meta.noai_value}) — "
-            "some AI search engines respect this and may refuse to cite your content. "
-            "Remove 'noai' to maximize AI citability."
+            f"meta robots に noai ディレクティブを検出 ({meta.noai_value}) — "
+            "一部のAI検索エンジンはこれを尊重し、コンテンツの引用を拒否する場合があります。"
+            "AIでの引用可能性を最大化するため 'noai' を削除してください。"
         )
     # v4.4: Prompt Injection — critical manipulation patterns
     if prompt_injection is not None and prompt_injection.checked and prompt_injection.severity != "clean":
         if prompt_injection.llm_instruction_found:
             _critical.append(
-                "⚠️ CRITICAL: LLM prompt instructions detected in page content — "
-                "this is a manipulation pattern that AI engines actively penalize"
+                "⚠️ CRITICAL: ページ内容にLLMへのprompt指示を検出 — "
+                "AIエンジンが積極的にペナルティを科す操作パターンです"
             )
         if prompt_injection.html_comment_injection_found:
-            _critical.append("⚠️ Prompt injection in HTML comments detected — AI crawlers read comments, remove them")
+            _critical.append("⚠️ HTMLコメント内のprompt injectionを検出 — AIクローラーはコメントを読むため削除してください")
         if prompt_injection.hidden_text_found:
             _critical.append(
-                "Hidden text detected (display:none/visibility:hidden with content) — "
-                "AI crawlers can read it and may penalize this cloaking pattern"
+                "隠しテキストを検出（display:none/visibility:hidden で内容あり）— "
+                "AIクローラーはこれを読み取れ、このクローキングパターンにペナルティを科す場合があります"
             )
 
     # ── HIGH — robots(18pt), llms(18pt), meta title(5pt) ──────────────────
     # Fix #453: split robots recommendation — create vs update
     if not robots.found:
-        _h_robots.append(f"Create robots.txt with Allow rules for AI bots ({ROBOTS_KEY_BOTS_DISPLAY})")
+        _h_robots.append(f"AIボット向けのAllowルールを含む robots.txt を作成（{ROBOTS_KEY_BOTS_DISPLAY}）")
     elif not robots.citation_bots_ok:
-        _h_robots.append(f"Update robots.txt to include all AI bots ({ROBOTS_KEY_BOTS_DISPLAY})")
+        _h_robots.append(f"すべてのAIボットを含めるよう robots.txt を更新（{ROBOTS_KEY_BOTS_DISPLAY}）")
     # gap #8: Crawl-delay slows AI crawlers — flag when > 10s
     _crawl_delay = getattr(robots, "crawl_delay", None)
     if _crawl_delay is not None and _crawl_delay > 10:
         _h_robots.append(
-            f"robots.txt Crawl-delay: {int(_crawl_delay)}s is very aggressive — "
-            "AI crawlers may skip re-indexing your content. Reduce to ≤5s or remove the directive."
+            f"robots.txt の Crawl-delay: {int(_crawl_delay)}s は非常に過剰です — "
+            "AIクローラーがコンテンツの再インデックスをスキップする可能性があります。≤5s に下げるかディレクティブを削除してください。"
         )
     if not llms.found:
         _h_llms.append(
-            f"Create /llms.txt for AI indexing: geo llms --base-url {base_url}. "
-            "Note: llms.txt is an organizational signal, not a proven ranking factor. "
-            "It helps structure content for AI systems."
+            f"AIインデックス用に /llms.txt を作成: geo llms --base-url {base_url}. "
+            "注: llms.txt は組織化シグナルであり、実証されたランキング要因ではありません。"
+            "AIシステム向けにコンテンツを構造化するのに役立ちます。"
         )
     if not meta.has_title:
-        _h_meta.append("Add a <title> tag — the strongest on-page signal for AI search (5 pts)")
+        _h_meta.append("<title>タグを追加 — AI検索で最も強いオンページシグナル（5 pts）")
 
     # ── MEDIUM — meta(9pt), schema(13pt), brand(10pt), content(12pt), negatives ──
     if llms.found:
         # #247: llms.txt Policy Intelligence — content quality
         if llms.sections_count == 0:
             _m_llms.append(
-                "Add H2 sections to llms.txt to organize content by topic (e.g. ## Features, ## Documentation, ## API)"
+                "llms.txt にH2セクションを追加し、トピック別にコンテンツを整理（例: ## Features, ## Documentation, ## API）"
             )
         if llms.links_count < 3:
             _m_llms.append(
-                f"llms.txt has only {llms.links_count} links. "
-                "Add more markdown links to key pages for better AI indexing coverage."
+                f"llms.txt のリンクは {llms.links_count} 件のみです。"
+                "AIインデックスの網羅性を高めるため、主要ページへのmarkdownリンクを追加してください。"
             )
         if hasattr(llms, "validation_warnings"):
             for warning in llms.validation_warnings:
@@ -190,109 +190,109 @@ def build_recommendations(
 
     # Meta tags (canonical 3pt, og 4pt, description 2pt)
     if not meta.has_canonical:
-        _m_meta.append('Add <link rel="canonical"> to prevent duplicate content issues in AI indexing')
+        _m_meta.append('AIインデックスでの重複コンテンツ問題を防ぐため <link rel="canonical"> を追加')
     if not meta.has_og_title or not meta.has_og_description:
-        _m_meta.append("Add Open Graph tags (og:title, og:description, og:image) for AI and social previews")
+        _m_meta.append("AIおよびSNSプレビュー向けに Open Graph タグ（og:title, og:description, og:image）を追加")
     if not meta.has_description:
-        _m_meta.append("Add optimized meta description (150-160 characters)")
+        _m_meta.append("最適化された meta description（150〜160文字）を追加")
 
     # Brand & Entity (up to 10pt)
     if brand_entity is not None:
         if not brand_entity.brand_name_consistent and len(brand_entity.names_found) >= 2:
-            _m_brand.append("Use consistent brand name across title, og:title, H1, and schema Organization")
+            _m_brand.append("title・og:title・H1・schema Organization で一貫したブランド名を使用")
         if brand_entity.kg_pillar_count == 0:
             _m_brand.append(
-                "Add sameAs links in Organization schema to Wikipedia, Wikidata, LinkedIn, or Crunchbase "
-                "for Knowledge Graph disambiguation"
+                "Knowledge Graph での名寄せのため、Organization schema に "
+                "Wikipedia・Wikidata・LinkedIn・Crunchbase への sameAs リンクを追加"
             )
         elif brand_entity.kg_pillar_count < 3:
             _m_brand.append(
-                f"Add more sameAs links to Knowledge Graph pillars "
-                f"(currently {brand_entity.kg_pillar_count}/4: Wikipedia, Wikidata, LinkedIn, Crunchbase)"
+                f"Knowledge Graph の主要先への sameAs リンクを追加 "
+                f"（現在 {brand_entity.kg_pillar_count}/4: Wikipedia, Wikidata, LinkedIn, Crunchbase）"
             )
         if not brand_entity.has_about_link:
-            _m_brand.append("Add a visible /about or /chi-siamo link to build trust signals for AI")
+            _m_brand.append("AI向けの信頼シグナルを構築するため、表示される /about または /chi-siamo リンクを追加")
         if not brand_entity.has_contact_info:
-            _m_brand.append("Add address, telephone or contactPoint to Organization schema for entity validation")
+            _m_brand.append("エンティティ検証のため、Organization schema に address・telephone または contactPoint を追加")
 
     # Schema JSON-LD (up to 13pt)
     if schema.json_parse_errors > 0:
         _m_schema.append(
-            f"Found {schema.json_parse_errors} JSON-LD script(s) with parse errors — validate at schema.org/validator"
+            f"パースエラーのある JSON-LD スクリプトを {schema.json_parse_errors} 件検出 — schema.org/validator で検証してください"
         )
     if not schema.has_website:
-        _m_schema.append("Add WebSite JSON-LD schema to homepage")
+        _m_schema.append("トップページに WebSite JSON-LD schema を追加")
     if not schema.has_organization:
-        _m_schema.append("Add Organization JSON-LD schema with name, url, and logo")
+        _m_schema.append("name・url・logo を含む Organization JSON-LD schema を追加")
     if not schema.has_faq:
-        _m_schema.append("Add FAQPage schema with site FAQs")
+        _m_schema.append("サイトのFAQで FAQPage schema を追加")
     # gap #3: schema completeness
     for schema_type, missing_fields in getattr(schema, "schema_missing_fields", {}).items():
         _m_schema.append(
-            f"Incomplete {schema_type} schema: add required fields {', '.join(missing_fields)} "
-            f"(see schema.org/{schema_type} for the full spec)"
+            f"{schema_type} schema が不完全: 必須フィールド {', '.join(missing_fields)} を追加 "
+            f"（完全な仕様は schema.org/{schema_type} を参照）"
         )
 
     # Content (up to 12pt)
     if not content.has_h1:
-        _m_content.append("Add a single H1 heading that clearly states the page topic")
+        _m_content.append("ページのトピックを明確に示す単一のH1見出しを追加")
     if content.word_count < CONTENT_MIN_WORDS:
-        _m_content.append("Expand content to 300+ words — AI engines need substance to cite")
+        _m_content.append("本文を300語以上に拡充 — AIが引用するには情報量が必要")
     if hasattr(content, "has_heading_hierarchy") and not content.has_heading_hierarchy:
-        _m_content.append("Add H2/H3 subheadings to structure content for AI extraction")
+        _m_content.append("AIの抽出向けにコンテンツを構造化するため H2/H3 小見出しを追加")
     if hasattr(content, "has_front_loading") and not content.has_front_loading:
-        _m_content.append("Front-load key information in the first 30% of content for AI snippet selection")
+        _m_content.append("AIのスニペット選択に向けて、コンテンツ冒頭30%に重要情報を前置きする")
 
     # Negative signals (score penalty reduction)
     if negative_signals is not None and negative_signals.checked:
         if negative_signals.cta_density_high:
             _m_negative.append(
-                f"Reduce promotional CTAs ({negative_signals.cta_count} found) "
-                "— AI engines deprioritize overly promotional content"
+                f"宣伝的なCTAを削減（{negative_signals.cta_count} 件検出）"
+                "— AIエンジンは過度に宣伝的なコンテンツを低く扱います"
             )
         if negative_signals.is_thin_content:
             _m_negative.append(
-                "Content is thin for the topic promised by H1 — expand to 500+ words for AI citation eligibility"
+                "H1が示すトピックに対して内容が薄い — AIの引用対象となるよう500語以上に拡充してください"
             )
         if negative_signals.has_keyword_stuffing:
             _m_negative.append(
-                f"Keyword stuffing detected: '{negative_signals.stuffed_word}' "
-                f"at {negative_signals.stuffed_density}% density — diversify vocabulary"
+                f"キーワードの詰め込みを検出: '{negative_signals.stuffed_word}' "
+                f"が密度 {negative_signals.stuffed_density}% — 語彙を多様化してください"
             )
         if negative_signals.boilerplate_high:
             _m_negative.append(
-                f"High boilerplate ratio ({int(negative_signals.boilerplate_ratio * 100)}%) "
-                "— use <main> tag to help AI extract core content"
+                f"定型文（boilerplate）の比率が高い（{int(negative_signals.boilerplate_ratio * 100)}%）"
+                "— <main> タグを使ってAIが本文を抽出しやすくしてください"
             )
         if negative_signals.has_mixed_signals:
-            _m_negative.append(f"Mixed signals: {negative_signals.mixed_signal_detail}")
+            _m_negative.append(f"シグナルの不一致: {negative_signals.mixed_signal_detail}")
 
     # ── LOW — signals(6pt), ai_discovery(6pt), content details(2pt), webmcp ──
     # Signals (lang 3pt, rss 2pt)
     if signals is not None and not signals.has_lang:
-        _l_signals.append('Add lang attribute to <html> tag (e.g., lang="en") for AI language detection')
+        _l_signals.append('AIの言語判定のため <html> タグに lang 属性を追加（例: lang="en"）')
     if signals is not None and not signals.has_rss:
         _l_signals.append(
-            "Add RSS/Atom feed and link it in <head> with "
-            '<link rel="alternate" type="application/rss+xml"> for AI discovery'
+            "RSS/Atom フィードを追加し、AIによる発見のため <head> に "
+            '<link rel="alternate" type="application/rss+xml"> でリンク'
         )
 
     # Content details (numbers 1pt, links 1pt)
     if not content.has_numbers:
-        _l_content.append("Add numerical data and concrete statistics (+40% AI visibility)")
+        _l_content.append("数値データと具体的な統計を追加（AI可視性 +40%）")
     if not content.has_links:
-        _l_content.append("Cite authoritative sources with external links (increase AI credibility)")
+        _l_content.append("外部リンクで権威ある情報源を引用（AIでの信頼性を向上）")
 
     # AI discovery (up to 6pt)
     if ai_discovery is not None:
         if not ai_discovery.has_well_known_ai:
-            _l_ai.append("Create /.well-known/ai.txt to define AI crawler permissions")
+            _l_ai.append("AIクローラーの権限を定義するため /.well-known/ai.txt を作成")
         if not ai_discovery.has_summary or not ai_discovery.summary_valid:
-            _l_ai.append("Create /ai/summary.json with site name and description for AI engines")
+            _l_ai.append("AIエンジン向けにサイト名と説明を含む /ai/summary.json を作成")
         if not ai_discovery.has_faq:
-            _l_ai.append("Create /ai/faq.json with structured FAQ for AI search visibility")
+            _l_ai.append("AI検索での可視性のため、構造化FAQを含む /ai/faq.json を作成")
         if not ai_discovery.has_service:
-            _l_ai.append("Create /ai/service.json to describe service capabilities for AI")
+            _l_ai.append("AI向けにサービス機能を記述する /ai/service.json を作成")
 
     # Product schema (informational)
     if schema.has_product and hasattr(schema, "ecommerce_signals"):
@@ -300,20 +300,20 @@ def build_recommendations(
         missing_fields = [k for k, v in signals_dict.items() if not v and k != "complete"]
         if missing_fields:
             _l_schema.append(
-                f"Complete Product schema: missing {', '.join(missing_fields)}. "
-                "Rich Product schema improves AI shopping visibility."
+                f"Product schema を完成: {', '.join(missing_fields)} が不足しています。"
+                "リッチな Product schema はAIショッピングでの可視性を向上させます。"
             )
 
     # WebMCP (informational)
     if webmcp is not None and webmcp.checked:
         if webmcp.readiness_level == "none":
-            _l_webmcp.append("Add potentialAction (SearchAction) to WebSite schema for AI agent discoverability")
+            _l_webmcp.append("AIエージェントが発見しやすいよう、WebSite schema に potentialAction（SearchAction）を追加")
         if not webmcp.has_labeled_forms and not webmcp.has_tool_attributes:
-            _l_webmcp.append("Add descriptive labels to forms (label, aria-label) to make them usable by AI agents")
+            _l_webmcp.append("AIエージェントが利用できるよう、フォームに説明的なラベル（label, aria-label）を追加")
         if not webmcp.has_register_tool and not webmcp.has_tool_attributes:
             _l_webmcp.append(
-                "Consider adding WebMCP toolname/tooldescription attributes to interactive elements "
-                "for Chrome AI agent support"
+                "Chrome AIエージェント対応のため、インタラクティブ要素への "
+                "WebMCP toolname/tooldescription 属性の追加を検討してください"
             )
 
     # Multimodal readiness (informational) — multimodal engines reach non-text
@@ -322,23 +322,23 @@ def build_recommendations(
         if multimodal.total_images and multimodal.alt_coverage < 0.8:
             missing_alts = multimodal.total_images - multimodal.images_with_alt
             _l_multimodal.append(
-                f"{missing_alts} of {multimodal.total_images} images lack descriptive alt text — "
-                "multimodal AI engines (Gemini, GPT-4o) read images through their alt text"
+                f"{multimodal.total_images} 枚中 {missing_alts} 枚の画像に説明的な alt テキストがありません — "
+                "マルチモーダルAIエンジン（Gemini, GPT-4o）は alt テキストを通じて画像を読み取ります"
             )
         if multimodal.has_video and not multimodal.has_video_schema:
             _l_multimodal.append(
-                "Video detected without VideoObject schema — add name, description, thumbnailUrl, "
-                "and uploadDate so AI engines can cite your video content"
+                "VideoObject schema のない動画を検出 — AIエンジンが動画コンテンツを引用できるよう "
+                "name・description・thumbnailUrl・uploadDate を追加してください"
             )
         if multimodal.has_video and not (multimodal.has_video_captions or multimodal.has_transcript):
             _l_multimodal.append(
-                'Video without captions or transcript — add <track kind="captions"> or a text '
-                "transcript: AI engines index the transcript, not the pixels"
+                'キャプションまたは文字起こしのない動画 — <track kind="captions"> または '
+                "テキストの文字起こしを追加してください: AIエンジンは映像ではなく文字起こしをインデックスします"
             )
         if multimodal.has_audio and not (multimodal.has_audio_schema or multimodal.has_transcript):
             _l_multimodal.append(
-                "Audio content without AudioObject/PodcastEpisode schema or transcript — "
-                "add one to make it citable by AI engines"
+                "AudioObject/PodcastEpisode schema または文字起こしのない音声コンテンツ — "
+                "AIエンジンが引用できるよう、いずれかを追加してください"
             )
 
     # gap #5: order categories inside each bucket by recoverable points
