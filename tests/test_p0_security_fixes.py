@@ -493,7 +493,7 @@ class TestVersionPep440:
         from geo_optimizer import __version__
 
         try:
-            metadata_version = pkg_version("geo-optimizer-skill")
+            metadata_version = pkg_version("utsushi")
             assert __version__ == metadata_version, (
                 f"__version__ ({__version__!r}) != package metadata ({metadata_version!r}). "
                 "Aggiorna pyproject.toml e __init__.py insieme."

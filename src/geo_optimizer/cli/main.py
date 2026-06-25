@@ -15,16 +15,16 @@ from geo_optimizer import __version__
 
 
 @click.group()
-@click.version_option(version=__version__, prog_name="geo-optimizer")
+@click.version_option(version=__version__, prog_name="utsushi")
 @click.option(
     "--lang",
     default=None,
     envvar="GEO_LANG",
-    type=click.Choice(["it", "en"], case_sensitive=False),
-    help="Lingua output: it (default), en",
+    type=click.Choice(["ja", "it", "en"], case_sensitive=False),
+    help="出力言語: ja / en / it（observation系コマンドは日本語対応）",
 )
 def cli(lang):
-    """GEO Optimizer — Make websites visible to AI search engines."""
+    """Utsushi（映し）— 日本語AI回答での自社の映りを観測し、引用されやすく磨く。"""
     if lang:
         from geo_optimizer.i18n import set_lang
 
@@ -53,6 +53,7 @@ from geo_optimizer.cli.monitor_cmd import monitor  # noqa: E402
 from geo_optimizer.cli.schema_cmd import schema  # noqa: E402
 from geo_optimizer.cli.snapshots_cmd import snapshots  # noqa: E402
 from geo_optimizer.cli.track_cmd import track  # noqa: E402
+from geo_optimizer.cli.voice_cmd import voice  # noqa: E402
 
 cli.add_command(access)
 cli.add_command(audit)
@@ -69,6 +70,7 @@ cli.add_command(monitor)
 cli.add_command(schema)
 cli.add_command(snapshots)
 cli.add_command(track)
+cli.add_command(voice)
 
 
 if __name__ == "__main__":

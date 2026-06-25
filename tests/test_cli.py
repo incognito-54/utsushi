@@ -263,14 +263,14 @@ class TestCLIVersionAndHelp:
     """Tests for --version and --help flags on the main CLI group."""
 
     def test_version_output(self, runner):
-        """geo --version outputs the package version."""
+        """utsushi --version outputs the package version."""
         result = runner.invoke(cli, ["--version"])
         assert result.exit_code == 0
         assert __version__ in result.output
-        assert "geo-optimizer" in result.output
+        assert "utsushi" in result.output
 
     def test_help_lists_all_commands(self, runner):
-        """geo --help lists audit, diff, llms, and schema commands."""
+        """utsushi --help lists audit, diff, llms, schema and voice commands."""
         result = runner.invoke(cli, ["--help"])
         assert result.exit_code == 0
         assert "audit" in result.output
@@ -281,7 +281,8 @@ class TestCLIVersionAndHelp:
         assert "schema" in result.output
         assert "snapshots" in result.output
         assert "track" in result.output
-        assert "GEO Optimizer" in result.output
+        assert "voice" in result.output
+        assert "Utsushi" in result.output
 
     def test_audit_help(self, runner):
         """geo audit --help shows audit-specific options."""

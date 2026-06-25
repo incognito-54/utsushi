@@ -780,6 +780,38 @@ class CitationCheckResult:
     verdict: str = ""  # strong | cited | mentioned_only | invisible
 
 
+# ─── Share of AI Voice (Utsushi) ─────────────────────────────────────────────
+
+
+@dataclass
+class BrandVoice:
+    """1ブランドのAI回答内での露出（自社・競合共通）。"""
+
+    brand: str = ""
+    is_own: bool = False
+    mention_count: int = 0  # 全回答を通じた言及回数の合計
+    answers_mentioning: int = 0  # 言及した回答数（rate算出用）
+    mention_rate: float = 0.0  # answers_mentioning / queries_run (0-1)
+    citation_count: int = 0  # 自社ドメインが引用された回答数（自社のみ）
+    share_of_voice: float = 0.0  # mention_count / 全ブランド言及合計 (0-1)
+
+
+@dataclass
+class ShareOfVoiceResult:
+    """`utsushi voice` — 同一クエリセットでの自社 vs 競合のAI露出占有率。"""
+
+    checked: bool = False
+    skipped_reason: str | None = None
+    topic: str = ""
+    own_brand: str = ""
+    provider: str = ""
+    model: str = ""
+    queries_run: int = 0
+    queries: list[str] = field(default_factory=list)
+    brands: list[BrandVoice] = field(default_factory=list)  # share_of_voice 降順
+    recorded_at: str = ""
+
+
 # ─── Prompt Library (v4.7) ───────────────────────────────────────────────────
 
 
