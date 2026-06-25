@@ -1,42 +1,42 @@
 """
-GEO Audit — Prompt Library (#379).
+Utsushi — 日本語プロンプトライブラリ（観測）。
 
-Curated prompt library organized by intent, with batch execution
-against an LLM to track brand visibility across query types.
-Requires LLM API key (opt-in).
+意図別の日本語クエリをLLMにバッチ実行し、AI回答でのブランド露出（言及・センチメント）を
+クエリ種別ごとに観測する。LLM APIキー必須（オプトイン、BYOK）。
 """
 
 from __future__ import annotations
 
 import logging
-import re
 
+from geo_optimizer.core.jp_text import brand_mention_count, quick_sentiment
 from geo_optimizer.core.llm_client import query_llm
 from geo_optimizer.models.results import PromptLibraryResult, PromptResult
 
 logger = logging.getLogger(__name__)
 
-_POSITIVE = frozenset({"best", "leading", "recommended", "excellent", "top", "great", "trusted", "popular"})
-_NEGATIVE = frozenset({"lacks", "limited", "poor", "avoid", "outdated", "weak", "inferior"})
-
-# Built-in prompt library organized by intent
+# 日本語クエリライブラリ（意図別）。{topic}=業種/カテゴリ、{brand}=ブランド名。
+# 日本人が実際にAI検索で投げる自然な日本語を意図別に用意する（Utsushiのコア資産）。
 BUILTIN_PROMPTS: dict[str, list[str]] = {
     "discovery": [
-        "What is the best tool for {topic}?",
-        "What tools exist for {topic}?",
+        "{topic}でおすすめは？",
+        "{topic}にはどんなサービスがありますか？",
     ],
     "comparison": [
-        "Compare the top options for {topic}.",
+        "{topic}の主要なサービスを比較してください。",
     ],
     "recommendation": [
-        "Which {topic} tool do you recommend?",
-        "What would you suggest for {topic}?",
+        "{topic}で一番おすすめはどれですか？",
+        "{topic}を選ぶならどれがいいですか？",
     ],
     "alternative": [
-        "What are alternatives to {brand}?",
+        "{brand}の代わりになるサービスは？",
     ],
     "how_to": [
-        "How do I get started with {topic}?",
+        "{topic}を導入するには何から始めればいいですか？",
+    ],
+    "reputation": [
+        "{brand}の評判はどうですか？",
     ],
 }
 
@@ -45,23 +45,25 @@ def run_prompt_library(
     brand: str,
     topic: str = "",
     *,
+    aliases: tuple[str, ...] = (),
     prompts: dict[str, list[str]] | None = None,
     provider: str | None = None,
     api_key: str | None = None,
     model: str | None = None,
 ) -> PromptLibraryResult:
-    """Execute a prompt library and track brand mentions.
+    """プロンプトライブラリを実行しブランド言及を観測する。
 
     Args:
-        brand: Brand name to track.
-        topic: Topic context (defaults to brand).
-        prompts: Custom prompt library (defaults to BUILTIN_PROMPTS).
-        provider: LLM provider override.
-        api_key: API key override.
-        model: Model override.
+        brand: 追跡するブランド名。
+        topic: トピック/業種コンテキスト（未指定なら brand を流用）。
+        aliases: ブランドの表記ゆれ/別名（カナ・英字など）。言及照合に含める。
+        prompts: カスタムクエリライブラリ（既定は BUILTIN_PROMPTS）。
+        provider: LLMプロバイダ上書き。
+        api_key: APIキー上書き。
+        model: モデル上書き。
 
     Returns:
-        PromptLibraryResult with per-prompt results and aggregate stats.
+        PromptLibraryResult（クエリ別結果と集計）。
     """
     topic = topic or brand
     library = prompts or BUILTIN_PROMPTS
@@ -85,8 +87,8 @@ def run_prompt_library(
 
             resp_provider = response.provider
             resp_model = response.model
-            mentions = len(re.findall(re.escape(brand), response.text, re.IGNORECASE))
-            sentiment = _quick_sentiment(response.text)
+            mentions = brand_mention_count(response.text, brand, aliases)
+            sentiment = quick_sentiment(response.text)
 
             results.append(
                 PromptResult(
@@ -115,17 +117,6 @@ def run_prompt_library(
         llm_provider=resp_provider,
         llm_model=resp_model,
     )
-
-
-def _quick_sentiment(text: str) -> str:
-    words = set(re.findall(r"\b[a-z]+\b", text.lower()))
-    pos = len(_POSITIVE & words)
-    neg = len(_NEGATIVE & words)
-    if pos > neg:
-        return "positive"
-    if neg > pos:
-        return "negative"
-    return "neutral"
 
 
 def _avg_sentiment(results: list[PromptResult]) -> float:

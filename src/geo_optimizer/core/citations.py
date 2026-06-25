@@ -16,13 +16,15 @@ import re
 from collections import Counter
 from urllib.parse import urlparse
 
+from geo_optimizer.core.jp_text import build_brand_pattern, normalize_jp
 from geo_optimizer.core.llm_client import _PROVIDER_ENV_KEYS, detect_provider, query_llm
 from geo_optimizer.models.results import CitationCheckEntry, CitationCheckResult
 
+# 顧客が実際にAIへ投げる日本語クエリ（3件固定）。{topic}=業種/カテゴリ。
 _QUERY_TEMPLATES = [
-    "What is the best tool for {topic}?",
-    "What do you recommend for {topic}?",
-    "Compare the top options for {topic}.",
+    "{topic}でおすすめのサービスは？",
+    "{topic}で何を使うのがいいですか？",
+    "{topic}の主要な選択肢を比較してください。",
 ]
 
 _SNIPPET_LEN = 200
@@ -84,22 +86,24 @@ def run_citation_check(
     domain: str,
     *,
     topic: str = "",
+    aliases: tuple[str, ...] = (),
     queries: list[str] | None = None,
     provider: str | None = None,
     api_key: str | None = None,
 ) -> CitationCheckResult:
-    """Ask an AI answer engine customer-style questions and check brand/domain visibility.
+    """AI回答エンジンに顧客視点の日本語質問を投げ、ブランド/ドメインの露出を確認する。
 
     Args:
-        brand: Brand name to look for in answers.
-        domain: Your domain (e.g. example.com) to look for among cited sources.
-        topic: Topic context for the default query templates (defaults to brand).
-        queries: Custom queries; overrides the default templates.
-        provider: LLM provider (resolved via resolve_provider if not set).
-        api_key: API key (resolved from environment if not set).
+        brand: 回答中で探すブランド名。
+        domain: 引用元として探す自社ドメイン（例 example.com）。
+        topic: 既定クエリ用のトピック/業種（未指定なら brand を流用）。
+        aliases: ブランドの表記ゆれ/別名（カナ・英字など）。言及照合に含める。
+        queries: カスタムクエリ（指定時は既定テンプレートを上書き）。
+        provider: LLMプロバイダ（未指定なら resolve_provider で解決）。
+        api_key: APIキー（未指定なら環境変数から解決）。
 
     Returns:
-        CitationCheckResult with per-query entries and aggregate rates.
+        CitationCheckResult（クエリ別エントリと集計レート）。
     """
     domain = normalize_domain(domain)
     topic = topic or brand
@@ -120,7 +124,7 @@ def run_citation_check(
             domain=domain,
         )
 
-    brand_pattern = re.compile(re.escape(brand), re.IGNORECASE)
+    brand_pattern = build_brand_pattern(brand, aliases)
     entries: list[CitationCheckEntry] = []
     other_domains: Counter[str] = Counter()
     answered = 0
@@ -138,7 +142,7 @@ def run_citation_check(
         text_domains = _domains_in_text(response.text)
         all_domains = source_domains + [d for d in text_domains if d not in source_domains]
 
-        brand_mentioned = bool(brand_pattern.search(response.text))
+        brand_mentioned = bool(brand_pattern.search(normalize_jp(response.text)))
         domain_cited = domain in all_domains
         mentioned_count += brand_mentioned
         cited_count += domain_cited

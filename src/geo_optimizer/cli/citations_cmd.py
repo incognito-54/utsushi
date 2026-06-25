@@ -68,6 +68,7 @@ def _format_text(result) -> str:
 @click.option("--brand", required=True, help="Brand name to look for in AI answers")
 @click.option("--domain", required=True, help="Your domain (e.g. example.com) to look for among cited sources")
 @click.option("--topic", default="", help="Topic for the default queries (defaults to brand)")
+@click.option("--alias", "aliases", multiple=True, help="ブランドの別名/表記ゆれ（カナ・英字など、繰り返し可）")
 @click.option("--query", "queries", multiple=True, help="Custom query to ask (repeatable, overrides defaults)")
 @click.option(
     "--provider",
@@ -84,7 +85,7 @@ def _format_text(result) -> str:
     help="Output format",
 )
 @click.option("--output", "output_file", default=None, help="Output file path (optional)")
-def citations(brand, domain, topic, queries, provider, output_format, output_file):
+def citations(brand, domain, topic, aliases, queries, provider, output_format, output_file):
     """Check if AI answer engines mention your brand and cite your domain.
 
     Bring your own API key: PERPLEXITY_API_KEY is recommended because
@@ -111,6 +112,7 @@ def citations(brand, domain, topic, queries, provider, output_format, output_fil
         brand,
         normalize_domain(domain),
         topic=topic,
+        aliases=tuple(aliases),
         queries=list(queries) if queries else None,
         provider=resolved_provider,
         api_key=resolved_key,
