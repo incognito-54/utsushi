@@ -1,0 +1,15 @@
+Utsushi（映し）
+Copyright (c) 2026 Utsushi contributors
+
+This product is a fork of and includes software from:
+
+  geo-optimizer-skill
+  Copyright (c) 2026 Juan Camilo Auriti
+  Licensed under the MIT License
+  https://github.com/Auriti-Labs/geo-optimizer-skill
+
+Utsushi adapts geo-optimizer-skill for the Japanese market: Japanese AI-answer
+observation (ChatGPT / Perplexity / Claude etc.), Japanese query sets, Japanese
+citability heuristics, and Japanese optimization recommendations.
+
+The original MIT license is retained in LICENSE.

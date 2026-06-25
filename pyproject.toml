@@ -3,16 +3,17 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "geo-optimizer-skill"
-version = "4.14.0"
-description = "Generative Engine Optimization toolkit — make websites visible to AI search engines"
+name = "utsushi"
+version = "0.1.0"
+description = "Utsushi（映し）— 日本語AI回答での自社の映りを観測し、引用されやすく磨くAIO/GEOツール"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
-    {name = "Juan Camilo Auriti", email = "juancamilo.auriti@gmail.com"},
+    {name = "Utsushi contributors"},
 ]
-keywords = ["geo", "seo", "ai", "llm", "optimization", "schema", "llms-txt", "generative-engine"]
+# Forked from geo-optimizer-skill (MIT, Juan Camilo Auriti). See NOTICE.
+keywords = ["aio", "geo", "seo", "ai", "llm", "japanese", "optimization", "schema", "llms-txt", "generative-engine"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -70,21 +71,23 @@ dev = [
     "pyyaml>=6.0,<7.0",
     "httpx>=0.27.0,<1.0",
 ]
-# Gruppo convenienza: installa tutte le dipendenze opzionali utente (#136)
+# 全オプション依存をまとめてインストールする便宜グループ
 all = [
-    "geo-optimizer-skill[async,web,mcp,pdf,config]",
+    "utsushi[async,web,mcp,pdf,config]",
 ]
 
 [project.urls]
-Homepage = "https://github.com/auriti-labs/geo-optimizer-skill"
-Documentation = "https://github.com/Auriti-Labs/geo-optimizer-skill#readme"
-Repository = "https://github.com/auriti-labs/geo-optimizer-skill"
-Issues = "https://github.com/auriti-labs/geo-optimizer-skill/issues"
+Homepage = "https://github.com/incognito-54/utsushi"
+Repository = "https://github.com/incognito-54/utsushi"
+Issues = "https://github.com/incognito-54/utsushi/issues"
 
 [project.scripts]
+# 新ブランドのコマンド。内部パッケージ名(geo_optimizer)は段階移行のため当面据え置き。
+utsushi = "geo_optimizer.cli.main:cli"
+utsushi-mcp = "geo_optimizer.mcp.server:main"
+utsushi-web = "geo_optimizer.web.cli:main"
+# 後方互換エイリアス（移行期間中）
 geo = "geo_optimizer.cli.main:cli"
-geo-mcp = "geo_optimizer.mcp.server:main"
-geo-web = "geo_optimizer.web.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

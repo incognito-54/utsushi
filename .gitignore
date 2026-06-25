@@ -62,3 +62,4 @@ local_cache/
 
 # Generated graph analysis output (graphify tool)
 graphify-out/
+.venv/
