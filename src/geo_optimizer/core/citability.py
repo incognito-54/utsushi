@@ -50,43 +50,62 @@ _AUTHORITATIVE_DOMAINS = {
 # Attribution quote pattern: "text" — Author
 # Fix #429: removed DOTALL to prevent cross-paragraph false positives
 _QUOTE_ATTRIBUTION_RE = re.compile(
-    r'["\u201c][^"\u201d]{10,300}["\u201d]\s*(?:[-\u2014\u2013]|—|–)\s*\w+',
+    r'["\u201c][^"\u201d]{10,300}["\u201d]\s*(?:[-\u2014\u2013]|—|–)\s*\w+'
+    # 日本語: 「引用」と〜が述べた / 「引用」（出典） を出典付き引用として検出
+    r"|[「『][^」』]{6,300}[」』]\s*(?:と[^。、]{0,12}(?:述べ|語っ|指摘|説明|話し|答え)|（|\()",
 )
 
-# Statistics patterns
+# Statistics patterns（日本語の単位・概数表現を追加）
 _STAT_PATTERNS = [
     r"\b\d+(?:\.\d+)?%",
+    r"\d+(?:\.\d+)?％",  # 全角パーセント
     r"\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b",
     r"\$\d+(?:[.,]\d+)*(?:\s*(?:M|B|K|million|billion|thousand))?\b",
     r"\b\d+\s*(?:million|billion|trillion|thousand)\b",
     r"\b\d+(?:\.\d+)?\s*(?:x|X)\b",
+    # 日本語: 数値＋助数詞/単位
+    r"\d+(?:\.\d+)?\s*(?:割|件|人|名|円|倍|万|億|兆|社|個|台|箇所|ポイント|位|歳|か月|ヶ月)",
+    # 日本語: 概数・範囲表現
+    r"(?:約|およそ|おおよそ)\s*\d+",
+    r"\d+\s*(?:以上|未満|以下|前後|程度)",
 ]
 _STAT_RE = re.compile("|".join(_STAT_PATTERNS), re.IGNORECASE)
 
-# Logical connectives (EN + IT)
+# Logical connectives (EN + IT + JA)
+# 注: \b は日本語境界では機能しないため、英語/伊語群とは別に日本語群を連結する
 _CONNECTIVES = re.compile(
     r"\b(?:therefore|consequently|furthermore|moreover|however|nevertheless"
     r"|in addition|as a result|for example|for instance|in conclusion"
     r"|specifically|in particular|in contrast"
     r"|quindi|pertanto|di conseguenza|inoltre|innanzitutto|infatti"
-    r"|tuttavia|nonostante|in particolare|ad esempio|come risultato)\b",
+    r"|tuttavia|nonostante|in particolare|ad esempio|come risultato)\b"
+    # 日本語の論理接続表現（語境界に依存しない）
+    r"|したがって|その(?:ため|結果)|さらに|加えて|一方|しかし|ただし"
+    r"|例えば|具体的には|つまり|すなわち|結論として|なぜなら|これにより",
     re.IGNORECASE,
 )
 
-# Authoritative tone markers
+# Authoritative tone markers (EN + JA)
 _AUTHORITY_RE = re.compile(
     r"\b(?:according to|research (?:shows?|indicates?|demonstrates?)"
     r"|studies? (?:show|indicate|demonstrate|confirm)"
     r"|evidence (?:shows?|suggests?|indicates?)"
     r"|experts? (?:agree|recommend|suggest)"
     r"|data (?:shows?|indicates?|reveals?)"
-    r"|proven|demonstrated|established)\b",
+    r"|proven|demonstrated|established)\b"
+    # 日本語の権威・根拠提示表現
+    r"|によると|によれば|調査(?:では|によると|により)|研究(?:では|によれば|により|から)"
+    r"|データ(?:では|によると|から)|統計(?:では|によると)|専門家(?:は|によると|も)"
+    r"|実証|証明され|明らかになった|裏付け|出典",
     re.IGNORECASE,
 )
 
-# Excessive hedging
+# Excessive hedging (EN + JA)
 _HEDGE_RE = re.compile(
-    r"\b(?:might be|could possibly|maybe|perhaps|somewhat|kind of|sort of|seems like)\b",
+    r"\b(?:might be|could possibly|maybe|perhaps|somewhat|kind of|sort of|seems like)\b"
+    # 日本語の過度なぼかし表現
+    r"|かもしれない|かもしれません|可能性がある|と思われる|おそらく|多分|たぶん"
+    r"|ような気がする|ではないでしょうか",
     re.IGNORECASE,
 )
 
@@ -488,7 +507,7 @@ def detect_easy_to_understand(soup) -> MethodScore:
     all_sentences = []
     for p in paragraphs:
         text = p.get_text(separator=" ")
-        for s in re.split(r"[.!?]+", text):
+        for s in re.split(r"[.!?。！？]+", text):
             words = s.split()
             if len(words) >= 3:
                 all_sentences.append(words)
@@ -599,7 +618,7 @@ def detect_keyword_stuffing(soup, clean_text: str | None = None) -> MethodScore:
 
     # Over-optimization warning (C-SEO Bench 2025):
     # 1. Repetitive phrases (same phrase appearing 3+ times)
-    sentences = re.split(r"[.!?]+", body_text)
+    sentences = re.split(r"[.!?。！？]+", body_text)
     sentence_counts = Counter(s.strip() for s in sentences if len(s.strip()) > 20)
     repeated_phrases = {s: c for s, c in sentence_counts.items() if c >= 3}
 
@@ -790,7 +809,7 @@ def detect_readability(soup, clean_text: str | None = None) -> MethodScore:
         return MethodScore(name="readability", label="Readability Score", max_score=8, impact="+15%")
 
     # Count sentences
-    sentences = [s.strip() for s in re.split(r"[.!?]+", body_text) if len(s.strip().split()) >= 3]
+    sentences = [s.strip() for s in re.split(r"[.!?。！？]+", body_text) if len(s.strip().split()) >= 3]
     num_sentences = max(len(sentences), 1)
     num_words = len(words)
 
@@ -1390,7 +1409,7 @@ def detect_negative_signals(soup, clean_text: str | None = None) -> MethodScore:
         penalties += 1
 
     # 4. Repetitive sentences (same sentence 3+ times)
-    sentences = [s.strip().lower() for s in re.split(r"[.!?]+", body_text) if len(s.strip()) > 20]
+    sentences = [s.strip().lower() for s in re.split(r"[.!?。！？]+", body_text) if len(s.strip()) > 20]
     sentence_counts = Counter(sentences)
     repeated = sum(1 for c in sentence_counts.values() if c >= 3)
     if repeated > 0:
