@@ -80,7 +80,7 @@ class TestPdfFormatterImportError:
 
             from geo_optimizer.cli.pdf_formatter import format_audit_pdf
 
-            with pytest.raises(ImportError, match=r"pip install geo-optimizer-skill\[pdf\]"):
+            with pytest.raises(ImportError, match=r"pip install utsushi\[pdf\]"):
                 format_audit_pdf(result)
 
 

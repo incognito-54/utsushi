@@ -1,4 +1,4 @@
-"""CLI command: geo diff."""
+"""CLI command: utsushi diff."""
 
 from __future__ import annotations
 

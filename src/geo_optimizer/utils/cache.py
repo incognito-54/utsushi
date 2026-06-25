@@ -5,8 +5,8 @@ Saves HTTP responses in ``~/.geo-cache/`` to avoid repeated fetches
 during development. Disabled by default, enabled with ``--cache``.
 
 Usage:
-    geo audit --url https://example.com --cache
-    geo audit --url https://example.com --clear-cache
+    utsushi audit --url https://example.com --cache
+    utsushi audit --url https://example.com --clear-cache
 """
 
 from __future__ import annotations

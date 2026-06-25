@@ -2,7 +2,7 @@
 HTML formatter for standalone GEO audit reports.
 
 Generates a self-contained HTML file with embedded CSS, openable
-directly in the browser. Used with ``geo audit --format html``.
+directly in the browser. Used with ``utsushi audit --format html``.
 """
 
 from __future__ import annotations
@@ -171,7 +171,7 @@ li{{margin-bottom:.4rem;line-height:1.5}}
 
 <div class="footer">
     Generated on {timestamp} by
-    <a href="https://github.com/auriti-labs/geo-optimizer-skill">GEO Optimizer</a>
+    <a href="https://github.com/incognito-54/utsushi">Utsushi</a>
 </div>
 </body>
 </html>"""

@@ -17,14 +17,14 @@ import click
 @click.option("--port", default=8000, help="Port to listen on")
 @click.option("--reload", is_flag=True, help="Auto-reload in development")
 def main(host, port, reload):
-    """Start the GEO Optimizer web demo."""
+    """Start the Utsushi web demo."""
     try:
         import uvicorn
     except ImportError as exc:
-        click.echo("uvicorn not installed. Use: pip install geo-optimizer-skill[web]", err=True)
+        click.echo("uvicorn not installed. Use: pip install utsushi[web]", err=True)
         raise SystemExit(1) from exc
 
-    click.echo(f"GEO Optimizer Web Demo: http://{host}:{port}")
+    click.echo(f"Utsushi Web Demo: http://{host}:{port}")
     uvicorn.run(
         "geo_optimizer.web.app:app",
         host=host,

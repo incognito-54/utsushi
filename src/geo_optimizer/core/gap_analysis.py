@@ -70,7 +70,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Create robots.txt for AI crawlers",
             "The stronger site exposes a robots.txt file while the weaker site has none.",
             SCORING["robots_found"],
-            f"geo fix --url {weaker_url} --only robots",
+            f"utsushi fix --url {weaker_url} --only robots",
         )
     if stronger.robots.citation_bots_ok and not weaker.robots.citation_bots_ok:
         add_action(
@@ -78,7 +78,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Allow critical citation bots",
             "Citation bots are correctly configured on the stronger site and missing or blocked on the weaker site.",
             SCORING["robots_citation_ok"],
-            f"geo fix --url {weaker_url} --only robots",
+            f"utsushi fix --url {weaker_url} --only robots",
         )
 
     if stronger.llms.found and not weaker.llms.found:
@@ -87,7 +87,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Publish llms.txt",
             "The stronger site exposes llms.txt and the weaker site does not.",
             SCORING["llms_found"],
-            f"geo llms --base-url {weaker_url}",
+            f"utsushi llms --base-url {weaker_url}",
         )
     if stronger.llms.has_sections and not weaker.llms.has_sections:
         add_action(
@@ -95,7 +95,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add H2 sections to llms.txt",
             "Sectioned llms.txt helps AI systems navigate the site structure more clearly.",
             SCORING["llms_sections"],
-            f"geo fix --url {weaker_url} --only llms",
+            f"utsushi fix --url {weaker_url} --only llms",
         )
     if stronger.llms.has_links and not weaker.llms.has_links:
         add_action(
@@ -103,7 +103,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add key links to llms.txt",
             "The stronger site exposes navigable markdown links in llms.txt while the weaker site does not.",
             SCORING["llms_links"],
-            f"geo fix --url {weaker_url} --only llms",
+            f"utsushi fix --url {weaker_url} --only llms",
         )
 
     if stronger.schema.has_faq and not weaker.schema.has_faq:
@@ -112,7 +112,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add FAQPage schema",
             "The stronger site exposes FAQ structured data that the weaker site is missing.",
             SCORING["schema_faq"],
-            f"geo schema --type faq --url {weaker_url}",
+            f"utsushi schema --type faq --url {weaker_url}",
         )
     if stronger.schema.has_organization and not weaker.schema.has_organization:
         add_action(
@@ -120,7 +120,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add Organization schema",
             "The stronger site has organization-level entity markup and the weaker site does not.",
             SCORING["schema_organization"],
-            f"geo schema --type organization --url {weaker_url}",
+            f"utsushi schema --type organization --url {weaker_url}",
         )
     if stronger.schema.has_article and not weaker.schema.has_article:
         add_action(
@@ -128,7 +128,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add Article schema",
             "The stronger site marks content as Article/BlogPosting and the weaker site does not.",
             SCORING["schema_article"],
-            f"geo schema --type article --url {weaker_url}",
+            f"utsushi schema --type article --url {weaker_url}",
         )
     if stronger.schema.has_website and not weaker.schema.has_website:
         add_action(
@@ -136,7 +136,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add WebSite schema",
             "The stronger site exposes baseline WebSite markup and the weaker site is missing it.",
             SCORING["schema_website"],
-            f"geo schema --type website --url {weaker_url}",
+            f"utsushi schema --type website --url {weaker_url}",
         )
 
     if stronger.meta.has_title and not weaker.meta.has_title:
@@ -145,7 +145,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add a title tag",
             "The stronger site has a title tag and the weaker site does not.",
             SCORING["meta_title"],
-            f"geo fix --url {weaker_url} --only meta",
+            f"utsushi fix --url {weaker_url} --only meta",
         )
     if (
         stronger.meta.has_og_title
@@ -157,7 +157,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Complete Open Graph metadata",
             "The stronger site exposes more complete OG metadata than the weaker site.",
             SCORING["meta_og"],
-            f"geo fix --url {weaker_url} --only meta",
+            f"utsushi fix --url {weaker_url} --only meta",
         )
     if stronger.meta.has_canonical and not weaker.meta.has_canonical:
         add_action(
@@ -165,7 +165,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Add canonical URL",
             "Canonical alignment is present on the stronger site and missing on the weaker site.",
             SCORING["meta_canonical"],
-            f"geo fix --url {weaker_url} --only meta",
+            f"utsushi fix --url {weaker_url} --only meta",
         )
 
     if stronger.ai_discovery.has_well_known_ai and not weaker.ai_discovery.has_well_known_ai:
@@ -174,7 +174,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Create /.well-known/ai.txt",
             "The stronger site exposes AI discovery entry points that the weaker site lacks.",
             SCORING["ai_discovery_well_known"],
-            f"geo fix --url {weaker_url} --only ai_discovery",
+            f"utsushi fix --url {weaker_url} --only ai_discovery",
         )
     if stronger.ai_discovery.has_summary and not weaker.ai_discovery.has_summary:
         add_action(
@@ -182,7 +182,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Publish /ai/summary.json",
             "The stronger site exposes machine-readable summary metadata that the weaker site is missing.",
             SCORING["ai_discovery_summary"],
-            f"geo fix --url {weaker_url} --only ai_discovery",
+            f"utsushi fix --url {weaker_url} --only ai_discovery",
         )
     if stronger.ai_discovery.has_faq and not weaker.ai_discovery.has_faq:
         add_action(
@@ -190,7 +190,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Publish /ai/faq.json",
             "The stronger site exposes structured AI FAQs and the weaker site does not.",
             SCORING["ai_discovery_faq"],
-            f"geo fix --url {weaker_url} --only ai_discovery",
+            f"utsushi fix --url {weaker_url} --only ai_discovery",
         )
 
     if stronger.signals.has_lang and not weaker.signals.has_lang:
@@ -236,7 +236,7 @@ def _build_action_plan(weaker: AuditResult, stronger: AuditResult) -> list[GapAc
             "Expand sameAs Knowledge Graph links",
             "The stronger site connects its entity to more authoritative profiles.",
             SCORING["brand_kg_readiness"],
-            f"geo schema --type organization --url {weaker_url}",
+            f"utsushi schema --type organization --url {weaker_url}",
         )
     if stronger.brand_entity.has_about_link and not weaker.brand_entity.has_about_link:
         add_action(

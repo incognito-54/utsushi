@@ -1,4 +1,4 @@
-"""CLI command: geo drift — semantic drift between the last two saved snapshots.
+"""CLI command: utsushi drift — semantic drift between the last two saved snapshots.
 
 MVP B (Quiet Glass): compares the two most recent local history entries for a
 URL and reports what changed — score, per-category deltas, crawlability, and
@@ -50,8 +50,7 @@ def _format_text(delta, before, after) -> str:
         lines.append("No significant drift between the last two snapshots.")
 
     lines.append("")
-    lines.append("One-shot comparison. Continuous drift monitoring with email")
-    lines.append("alerts runs on every plan with monitoring → https://geoready.dev")
+    lines.append("単発の比較です。定期的にスコアを記録するには utsushi audit --save-history を使ってください。")
     return "\n".join(lines)
 
 
@@ -77,7 +76,7 @@ def drift(url: str, output_format: str, fail_on: str | None, history_db: str | N
 
     Requires at least two history entries for the URL — create them with:
 
-      geo audit --url URL --save-history
+      utsushi audit --url URL --save-history
     """
     store = HistoryStore(Path(history_db) if history_db else None)
     result = store.build_history_result(canonicalize_history_url(url), limit=2)
@@ -86,7 +85,7 @@ def drift(url: str, output_format: str, fail_on: str | None, history_db: str | N
         click.echo(
             f"\n❌ Need at least 2 saved snapshots for {url} "
             f"(found {len(result.entries)}).\n"
-            "   Create them with: geo audit --url URL --save-history",
+            "   Create them with: utsushi audit --url URL --save-history",
             err=True,
         )
         sys.exit(1)

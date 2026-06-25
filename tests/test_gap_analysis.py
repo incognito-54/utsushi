@@ -90,7 +90,7 @@ class TestGapAnalysis:
         assert result.action_plan[0].impact_points >= result.action_plan[-1].impact_points
         assert any(action.title == "Allow critical citation bots" for action in result.action_plan)
         assert any(
-            action.command.startswith("geo fix --url https://weaker.example.com --only robots")
+            action.command.startswith("utsushi fix --url https://weaker.example.com --only robots")
             for action in result.action_plan
         )
 

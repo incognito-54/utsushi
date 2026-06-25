@@ -165,7 +165,7 @@ def build_recommendations(
         )
     if not llms.found:
         _h_llms.append(
-            f"AIインデックス用に /llms.txt を作成: geo llms --base-url {base_url}. "
+            f"AIインデックス用に /llms.txt を作成: utsushi llms --base-url {base_url}. "
             "注: llms.txt は組織化シグナルであり、実証されたランキング要因ではありません。"
             "AIシステム向けにコンテンツを構造化するのに役立ちます。"
         )
@@ -905,7 +905,7 @@ async def run_full_audit_async(url: str, project_config=None) -> AuditResult:
         url: URL of the site to analyze.
         project_config: Optional ProjectConfig — if it has extra_bots, merges them with AI_BOTS.
 
-    Requires: pip install geo-optimizer-skill[async]
+    Requires: pip install utsushi[async]
     """
     _t0 = time.perf_counter()
     from bs4 import BeautifulSoup

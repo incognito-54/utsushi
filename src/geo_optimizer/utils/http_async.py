@@ -8,7 +8,7 @@ Implements anti-SSRF protection with manual redirect: each redirect
 is revalidated with validate_public_url() before following it (fix #179).
 
 Requires httpx as an optional dependency:
-    pip install geo-optimizer-skill[async]
+    pip install utsushi[async]
 """
 
 from __future__ import annotations

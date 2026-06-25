@@ -385,7 +385,7 @@ class TestHtmlFormatter:
         html = format_audit_html(result)
 
         assert "github.com" in html
-        assert "geo-optimizer-skill" in html
+        assert "utsushi" in html
 
 
 # ============================================================================

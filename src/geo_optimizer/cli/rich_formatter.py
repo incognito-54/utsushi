@@ -2,7 +2,7 @@
 Rich formatter for premium CLI output — design v2.
 
 Requires ``rich`` as an optional dependency:
-    pip install geo-optimizer-skill[rich]
+    pip install utsushi[rich]
 
 Design: immersive dashboard with gradient, large gauge, stacked bar
 for category breakdown, detailed cards with micro-bar, and motivational footer.
@@ -1194,10 +1194,10 @@ def format_audit_rich(result: AuditResult) -> str:
     # ── 8. Footer ────────────────────────────────────────────────
     console.print()
     footer = Text()
-    footer.append("  GEO Optimizer", style=f"bold {_COLORS['brand_1']}")
+    footer.append("  Utsushi", style=f"bold {_COLORS['brand_1']}")
     footer.append(f"  v{__version__}", style=_COLORS["dim"])
     footer.append("  •  ", style=_COLORS["dim"])
-    footer.append("github.com/Auriti-Labs/geo-optimizer-skill", style=f"{_COLORS['dim']} underline")
+    footer.append("github.com/incognito-54/utsushi", style=f"{_COLORS['dim']} underline")
     console.print(Align.center(footer))
 
     # Motivational message based on band
@@ -1212,11 +1212,11 @@ def format_audit_rich(result: AuditResult) -> str:
     if motiv:
         console.print(Align.center(Text(motiv, style=f"italic {_COLORS['dim']}")))
 
-    # CLI→platform funnel: the CLI is one-shot, continuity lives in the platform
+    # 観測との連結: 監査スコアとAI露出観測を繋ぐなら utsushi run / voice
     console.print()
     funnel = Text()
-    funnel.append("Track this score over time — alerts & AI citation tracking → ", style=_COLORS["dim"])
-    funnel.append("geoready.dev", style=f"bold {_COLORS['brand_1']} underline")
+    funnel.append("AI露出の観測と組み合わせて推移を追う → ", style=_COLORS["dim"])
+    funnel.append("utsushi run / utsushi voice", style=f"bold {_COLORS['brand_1']}")
     console.print(Align.center(funnel))
 
     console.print()

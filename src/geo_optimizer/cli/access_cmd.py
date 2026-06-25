@@ -1,4 +1,4 @@
-"""CLI command: geo access — unified AI agent access audit."""
+"""CLI command: utsushi access — unified AI agent access audit."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """
-CLI command: geo fix
+CLI command: utsushi fix
 
 Automatically generates missing GEO artifacts based on the audit.
 """
@@ -109,7 +109,7 @@ def fix(url, output_dir, dry_run, do_apply, only, config_file):
             else:
                 click.echo(fix_item.content)
 
-        click.echo(f"\n💡 Run: geo fix --url {url} --apply")
+        click.echo(f"\n💡 Run: utsushi fix --url {url} --apply")
     else:
         # Write files
         output_path = Path(output_dir)

@@ -1760,5 +1760,5 @@ class TestFormatters:
 
         result = AuditResult(url="https://example.com", score=50, band="foundation")
         output = format_audit_text(result)
-        assert "geoready.dev" in output
-        assert "One-shot audit" in output
+        assert "utsushi voice" in output
+        assert "単発の監査" in output

@@ -1,11 +1,11 @@
 """
-Internationalization (i18n) for GEO Optimizer.
+Internationalization (i18n) for Utsushi.
 
 Uses Python standard library gettext. Italian as the primary language
 (built-in), English as secondary.
 
 Language configuration:
-    - CLI flag: ``geo audit --lang en``
+    - CLI flag: ``utsushi audit --lang en``
     - Environment variable: ``GEO_LANG=en``
     - Default: ``it`` (Italian)
 """

@@ -1,4 +1,4 @@
-"""CLI command: geo coherence."""
+"""CLI command: utsushi coherence."""
 
 from __future__ import annotations
 

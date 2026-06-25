@@ -3,7 +3,7 @@ PDF formatter for GEO audit reports.
 
 Generates a PDF report from the self-contained HTML produced by
 html_formatter, converted via weasyprint (optional dependency).
-Install with: ``pip install geo-optimizer-skill[pdf]``
+Install with: ``pip install utsushi[pdf]``
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ def format_audit_pdf(result: AuditResult) -> bytes:
         from weasyprint import HTML
     except ImportError as exc:
         raise ImportError(
-            "PDF generation requires weasyprint. Install with: pip install geo-optimizer-skill[pdf]"
+            "PDF generation requires weasyprint. Install with: pip install utsushi[pdf]"
         ) from exc
 
     # Generate self-contained HTML and convert to PDF

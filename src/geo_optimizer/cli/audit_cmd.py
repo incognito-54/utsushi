@@ -1,5 +1,5 @@
 """
-CLI command: geo audit
+CLI command: utsushi audit
 
 Runs the full GEO audit on a website and displays results.
 """
@@ -249,7 +249,7 @@ def audit(
         if is_rich_available():
             output = format_audit_rich(result)
         else:
-            click.echo("⚠️  rich not installed. Use: pip install geo-optimizer-skill[rich]", err=True)
+            click.echo("⚠️  rich not installed. Use: pip install utsushi[rich]", err=True)
             output = format_audit_text(result)
     elif output_format == "html":
         from geo_optimizer.cli.html_formatter import format_audit_html

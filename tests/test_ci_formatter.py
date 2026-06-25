@@ -70,7 +70,7 @@ class TestSarifFormatter:
         data = json.loads(format_audit_sarif(result))
         driver = data["runs"][0]["tool"]["driver"]
 
-        assert driver["name"] == "GEO Optimizer"
+        assert driver["name"] == "Utsushi"
         assert "rules" in driver
         assert len(driver["rules"]) == 7  # robots, llms, schema, meta, content, signals, ai_discovery
 

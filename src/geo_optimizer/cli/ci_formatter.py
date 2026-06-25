@@ -131,8 +131,8 @@ def format_audit_sarif(result: AuditResult) -> str:
             {
                 "tool": {
                     "driver": {
-                        "name": "GEO Optimizer",
-                        "informationUri": "https://github.com/auriti-labs/geo-optimizer-skill",
+                        "name": "Utsushi",
+                        "informationUri": "https://github.com/incognito-54/utsushi",
                         "version": _get_version(),
                         "rules": rules,
                     }
@@ -155,7 +155,7 @@ def format_audit_sarif(result: AuditResult) -> str:
 
 
 def _get_version() -> str:
-    """Get GEO Optimizer version."""
+    """Get Utsushi version."""
     try:
         from geo_optimizer import __version__
 
@@ -316,7 +316,7 @@ def format_audit_junit(result: AuditResult) -> str:
     test failures with the recommendation as message.
     """
     testsuites = Element("testsuites")
-    testsuites.set("name", "GEO Optimizer Audit")
+    testsuites.set("name", "Utsushi Audit")
     # Fix #430: initial value overwritten at line 316 with actual count
     testsuites.set("tests", "0")
 

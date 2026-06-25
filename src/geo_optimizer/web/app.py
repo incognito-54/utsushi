@@ -1,5 +1,5 @@
 """
-FastAPI app for GEO Optimizer Web Demo.
+FastAPI app for Utsushi Web Demo.
 
 Main endpoints:
     GET  /              — Homepage with audit form
@@ -55,7 +55,7 @@ logger = logging.getLogger(__name__)
 _HEX_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 
 app = FastAPI(
-    title="GEO Optimizer",
+    title="Utsushi",
     description="Audit your website's visibility to AI search engines",
     version=__version__,
     docs_url="/docs",
@@ -420,7 +420,7 @@ async def _set_cached(url: str, data: dict) -> str:
 
 # @app.get("/manifesto", response_class=HTMLResponse)
 # async def manifesto_page(request: Request):
-#     """The GEO Optimizer Manifesto — philosophy and principles."""
+#     """The Utsushi Manifesto — philosophy and principles."""
 #     nonce = getattr(request.state, "csp_nonce", "")
 #     nonce_attr = f' nonce="{nonce}"' if nonce else ""
 #     template_path = Path(__file__).parent / "templates" / "manifesto.html"
@@ -443,7 +443,7 @@ _DOCS_PAGES = {
     "index": "Documentation",
     "getting-started": "Getting Started",
     "geo-audit": "GEO Audit Script",
-    "geo-fix": "geo fix Command",
+    "geo-fix": "utsushi fix Command",
     "llms-txt": "Generating llms.txt",
     "schema-injector": "Schema Injector",
     "mcp-server": "MCP Server",
@@ -498,7 +498,7 @@ async def docs_page(request: Request, slug: str):
 
     # Title and description from the map
     title = _DOCS_PAGES.get(slug, slug.replace("-", " ").title())
-    description = f"GEO Optimizer documentation: {title}"
+    description = f"Utsushi documentation: {title}"
 
     # Load template and replace placeholders
     # Fix #313: propaga nonce CSP per coerenza (template privo di script al momento)
@@ -1159,7 +1159,7 @@ async def audit_pdf(
     except ImportError as exc:
         raise HTTPException(
             status_code=501,
-            detail="PDF generation not available. Install weasyprint: pip install geo-optimizer-skill[pdf]",
+            detail="PDF generation not available. Install weasyprint: pip install utsushi[pdf]",
         ) from exc
 
     # Cache o audit
@@ -1914,7 +1914,7 @@ def _dict_to_audit_result(data: dict):
 #     from fastapi.responses import PlainTextResponse
 #
 #     robots = (
-#         "# GEO Optimizer — robots.txt\n"
+#         "# Utsushi — robots.txt\n"
 #         "User-agent: *\nAllow: /\n\n"
 #         "User-agent: GPTBot\nAllow: /\n"
 #         "User-agent: OAI-SearchBot\nAllow: /\n"
@@ -1952,13 +1952,13 @@ def _dict_to_audit_result(data: dict):
 #     from fastapi.responses import PlainTextResponse
 #
 #     llms = (
-#         "# GEO Optimizer\n\n"
+#         "# Utsushi\n\n"
 #         "> Open-source toolkit to audit, fix, and optimize any website for AI search engine visibility.\n"
 #         "> Scores 0-100 across 8 categories and 47 research-backed methods.\n"
 #         "> Based on Princeton KDD 2024 and AutoGEO ICLR 2026 peer-reviewed research.\n"
 #         "> MIT License. Free for commercial and personal use.\n\n"
-#         "## What GEO Optimizer Does\n\n"
-#         "GEO Optimizer audits any publicly accessible URL — regardless of CMS, framework, or hosting — "
+#         "## What Utsushi Does\n\n"
+#         "Utsushi audits any publicly accessible URL — regardless of CMS, framework, or hosting — "
 #         "and measures how visible that site is to AI search engines like ChatGPT, Perplexity, Claude, and Gemini.\n\n"
 #         "The audit covers 8 categories:\n"
 #         "1. robots.txt (18pt) — AI bot access configuration for OAI-SearchBot, ClaudeBot, PerplexityBot\n"
@@ -1979,11 +1979,11 @@ def _dict_to_audit_result(data: dict):
 #         "- [Roadmap](https://geoready.dev/roadmap): Upcoming features and milestones\n\n"
 #         "## CLI Install\n\n"
 #         "```\n"
-#         "pip install geo-optimizer-skill\n"
-#         "geo audit --url https://example.com\n"
-#         "geo audit --url https://example.com --format rich\n"
-#         "geo audit --url https://example.com --format json\n"
-#         "geo fix --url https://example.com --only robots,llms,schema\n"
+#         "pip install utsushi\n"
+#         "utsushi audit --url https://example.com\n"
+#         "utsushi audit --url https://example.com --format rich\n"
+#         "utsushi audit --url https://example.com --format json\n"
+#         "utsushi fix --url https://example.com --only robots,llms,schema\n"
 #         "```\n\n"
 #         "## Integrations\n\n"
 #         "- CLI: `geo` command — 7 output formats (text, rich, json, html, pdf, github, ci)\n"
@@ -1993,32 +1993,32 @@ def _dict_to_audit_result(data: dict):
 #         "- Plugin system: Custom checks via `CheckRegistry` — extend without forking\n\n"
 #         "## Documentation\n\n"
 #         "- [Getting Started]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/getting-started/): "
+#         "(https://github.com/incognito-54/utsushi/getting-started/): "
 #         "Install and first audit\n"
 #         "- [GEO Audit]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/geo-audit/): "
+#         "(https://github.com/incognito-54/utsushi/geo-audit/): "
 #         "Full CLI reference\n"
 #         "- [Scoring Rubric]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/scoring-rubric/): "
+#         "(https://github.com/incognito-54/utsushi/scoring-rubric/): "
 #         "All 8 categories explained\n"
 #         "- [MCP Server]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/mcp-server/): "
+#         "(https://github.com/incognito-54/utsushi/mcp-server/): "
 #         "AI agent integration\n"
 #         "- [CI/CD]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/ci-cd/): "
+#         "(https://github.com/incognito-54/utsushi/ci-cd/): "
 #         "GitHub Actions integration\n"
 #         "- [GEO Methods]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/geo-methods/): "
+#         "(https://github.com/incognito-54/utsushi/geo-methods/): "
 #         "47 research-backed methods\n\n"
 #         "## Reference\n\n"
 #         "- [AI Bots Reference]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/"
+#         "(https://github.com/incognito-54/utsushi/"
 #         "ai-bots-reference/): 27 AI crawlers documented\n"
 #         "- [Troubleshooting]"
-#         "(https://auriti-labs.github.io/geo-optimizer-skill/troubleshooting/): "
+#         "(https://github.com/incognito-54/utsushi/troubleshooting/): "
 #         "Common issues\n"
 #         "- [Changelog]"
-#         "(https://github.com/Auriti-Labs/geo-optimizer-skill/blob/main/CHANGELOG.md): "
+#         "(https://github.com/incognito-54/utsushi/blob/main/CHANGELOG.md): "
 #         "Full release history\n"
 #         "- [PyPI](https://pypi.org/project/geo-optimizer-skill/): "
 #         "Package and version history\n\n"
@@ -2029,10 +2029,10 @@ def _dict_to_audit_result(data: dict):
 #         "- geo-checklist.dev standard — https://geo-checklist.dev/\n\n"
 #         "## Optional\n\n"
 #         "- [GitHub Issues]"
-#         "(https://github.com/Auriti-Labs/geo-optimizer-skill/issues): "
+#         "(https://github.com/incognito-54/utsushi/issues): "
 #         "Bug reports and feature requests\n"
 #         "- [Releases RSS]"
-#         "(https://github.com/Auriti-Labs/geo-optimizer-skill/releases.atom): "
+#         "(https://github.com/incognito-54/utsushi/releases.atom): "
 #         "Subscribe to new releases\n"
 #     )
 #     return PlainTextResponse(content=llms, media_type="text/plain")
@@ -2053,7 +2053,7 @@ async def well_known_ai():
 async def ai_summary():
     """Site summary for AI systems."""
     return {
-        "name": "GEO Optimizer",
+        "name": "Utsushi",
         "description": (
             "Open-source toolkit to audit and optimize websites for AI"
             " search engine visibility. Scores 0-100 based on 47"
@@ -2070,7 +2070,7 @@ async def ai_faq():
     return {
         "faqs": [
             {
-                "question": "What is GEO Optimizer?",
+                "question": "What is Utsushi?",
                 "answer": (
                     "An open-source toolkit that audits websites for AI"
                     " search visibility, scoring 0-100 based on 47"
@@ -2086,7 +2086,7 @@ async def ai_faq():
                     " brand & entity (10pt)."
                 ),
             },
-            {"question": "Is it free?", "answer": "Yes, MIT License. Install: pip install geo-optimizer-skill"},
+            {"question": "Is it free?", "answer": "Yes, MIT License. Install: pip install utsushi"},
         ]
     }
 
@@ -2095,7 +2095,7 @@ async def ai_faq():
 async def ai_service():
     """Service capabilities for AI systems."""
     return {
-        "name": "GEO Optimizer",
+        "name": "Utsushi",
         "capabilities": ["Audit GEO score", "Generate fixes", "Citability analysis", "MCP server", "CI/CD integration"],
     }
 

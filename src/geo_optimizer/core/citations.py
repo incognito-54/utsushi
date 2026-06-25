@@ -1,5 +1,5 @@
 """
-GEO Citations — one-shot AI citation check (`geo citations`).
+GEO Citations — one-shot AI citation check (`utsushi citations`).
 
 Asks real AI answer engines the questions your customers ask, then checks
 whether the brand is mentioned and whether the domain is cited as a source.

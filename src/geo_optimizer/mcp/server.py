@@ -1,5 +1,5 @@
 """
-MCP Server for GEO Optimizer.
+MCP Server for Utsushi.
 
 Exposes core functionality as MCP tools usable from
 Claude Code, Cursor, Windsurf and any MCP client.
@@ -569,7 +569,7 @@ def geo_factual_accuracy(url: str) -> str:
 
 @mcp.resource("geo://ai-bots")
 def get_ai_bots() -> str:
-    """List of AI bots tracked by GEO Optimizer with 3-tier classification."""
+    """List of AI bots tracked by Utsushi with 3-tier classification."""
     from geo_optimizer.models.config import AI_BOTS, BOT_TIERS, CITATION_BOTS
 
     return json.dumps(

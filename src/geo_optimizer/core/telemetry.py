@@ -1,4 +1,4 @@
-"""Telemetry tracking for GEO Optimizer web demo.
+"""Telemetry tracking for Utsushi web demo.
 
 Tracks structured events with geo_ prefix for usage analytics.
 Events stored in SQLite (TRACKING_DB_PATH by default).

@@ -1,5 +1,5 @@
 """
-Site-level topical authority analysis (`geo authority`).
+Site-level topical authority analysis (`utsushi authority`).
 
 AI engines build an internal model of who is authoritative on what by
 mapping entities, relationships, and multi-page topic coverage — a brand
@@ -77,8 +77,8 @@ def _build_clusters(
     brand: str = "",
 ) -> list[TopicCluster]:
     """Group pages by shared key terms and measure interlinking per cluster."""
-    # Space/punctuation-insensitive brand match: "GeoReady" must also catch
-    # the extracted term "Geo Ready".
+    # Space/punctuation-insensitive brand match: "AcmeCorp" must also catch
+    # the extracted term "Acme Corp".
     brand_norm = re.sub(r"\W+", "", brand.lower())
 
     # term (lowercased) → display form + set of page URLs

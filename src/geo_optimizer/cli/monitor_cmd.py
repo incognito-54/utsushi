@@ -1,4 +1,4 @@
-"""CLI command: geo monitor."""
+"""CLI command: utsushi monitor."""
 
 from __future__ import annotations
 

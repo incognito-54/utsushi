@@ -1,5 +1,5 @@
 """
-Centralized configuration for GEO Optimizer.
+Centralized configuration for Utsushi.
 
 All shared constants (bots, schemas, scoring weights, patterns) live here
 so that core modules, CLI, and tests can import from a single source.
@@ -11,7 +11,7 @@ from pathlib import Path
 
 # ─── HTTP ────────────────────────────────────────────────────────────────────
 
-USER_AGENT = "GEO-Optimizer/2.0 (https://github.com/auriti-labs/geo-optimizer-skill)"
+USER_AGENT = "GEO-Optimizer/2.0 (https://github.com/incognito-54/utsushi)"
 
 HEADERS = {"User-Agent": USER_AGENT}
 

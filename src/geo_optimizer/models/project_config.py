@@ -5,7 +5,7 @@ Loads an optional YAML file from the working directory to define
 project defaults: URL, output format, cache, extra bots, extra schemas.
 
 Requires PyYAML as an optional dependency:
-    pip install geo-optimizer-skill[config]
+    pip install utsushi[config]
 """
 
 from __future__ import annotations

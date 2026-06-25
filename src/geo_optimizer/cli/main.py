@@ -1,10 +1,10 @@
 """
-GEO Optimizer CLI — Unified entry point.
+Utsushi CLI — Unified entry point.
 
 Usage:
-    geo audit --url https://example.com
-    geo llms --base-url https://example.com
-    geo schema --file index.html --analyze
+    utsushi audit --url https://example.com
+    utsushi llms --base-url https://example.com
+    utsushi schema --file index.html --analyze
 """
 
 from __future__ import annotations

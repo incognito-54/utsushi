@@ -1,4 +1,4 @@
-"""CLI command: geo authority — site-level topical authority analysis."""
+"""CLI command: utsushi authority — site-level topical authority analysis."""
 
 from __future__ import annotations
 
@@ -76,4 +76,4 @@ def _print_text(result) -> None:
             click.echo(f"  → {rec}")
 
     click.echo("")
-    click.echo("Entity authority is built over time — track it with https://geoready.dev")
+    click.echo("エンティティの権威は時間をかけて育ちます。AI露出の推移は utsushi voice で追跡できます。")

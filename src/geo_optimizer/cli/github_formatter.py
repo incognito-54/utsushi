@@ -2,7 +2,7 @@
 GitHub Actions formatter for GEO audit output.
 
 Generates output with ``::notice`` and ``::warning`` annotations for
-native GitHub Actions integration. Used with ``geo audit --format github``.
+native GitHub Actions integration. Used with ``utsushi audit --format github``.
 """
 
 from __future__ import annotations

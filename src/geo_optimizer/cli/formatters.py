@@ -222,7 +222,7 @@ def format_audit_text(result: AuditResult) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append(f"  GEO AUDIT — {result.url}")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     status_line = f"   Status: {result.http_status} | Size: {result.page_size:,} bytes"
@@ -562,10 +562,10 @@ def format_audit_text(result: AuditResult) -> str:
         for i, action in enumerate(result.recommendations, 1):
             lines.append(f"  {i}. {action}")
 
-    # CLI→platform funnel: the CLI is one-shot, continuity lives in the platform
+    # 単発監査。観測との連結・推移は utsushi run / utsushi voice で
     lines.append("")
-    lines.append("  💡 One-shot audit. Score history, regression alerts, and AI citation")
-    lines.append("     tracking live at https://geoready.dev — free to start.")
+    lines.append("  💡 単発の監査です。AI露出の観測と組み合わせるなら utsushi run、")
+    lines.append("     占有率の推移を追うなら utsushi voice を使ってください。")
 
     lines.append("")
     return "\n".join(lines)
@@ -602,7 +602,7 @@ def format_batch_audit_text(result: BatchAuditResult) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append(f"  GEO BATCH AUDIT — {result.sitemap_url}")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(
@@ -699,7 +699,7 @@ def format_audit_diff_text(result: AuditDiffResult) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO DIFF — A/B COMPARISON")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   Before: {result.before_url}")
@@ -762,7 +762,7 @@ def format_history_text(result: HistoryResult) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO HISTORY — SCORE TREND")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   URL: {result.url}")
@@ -792,12 +792,12 @@ def format_history_text(result: HistoryResult) -> str:
 
 
 def format_tracking_text(audit_result: AuditResult, history_result: HistoryResult) -> str:
-    """Formatta il risultato di `geo track` come testo."""
+    """Formatta il risultato di `utsushi track` come testo."""
     lines = []
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO TRACK — MONITORING SNAPSHOT")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   URL: {audit_result.url}")
@@ -819,7 +819,7 @@ def format_tracking_text(audit_result: AuditResult, history_result: HistoryResul
 
 
 def format_tracking_json(audit_result: AuditResult, history_result: HistoryResult) -> str:
-    """Formatta il risultato di `geo track` come JSON."""
+    """Formatta il risultato di `utsushi track` come JSON."""
     data = {
         "audit": json.loads(format_audit_json(audit_result)),
         "history": asdict(history_result),
@@ -893,7 +893,7 @@ def format_monitor_text(result: MonitorResult) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO MONITOR — PASSIVE AI VISIBILITY")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   Domain: {result.domain}")
@@ -934,7 +934,7 @@ def format_snapshot_saved_text(result: AnswerSnapshot) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO SNAPSHOTS — SAVED ANSWER")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   Snapshot ID: {result.snapshot_id}")
@@ -956,7 +956,7 @@ def format_snapshot_archive_text(result: AnswerSnapshotArchive) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO SNAPSHOTS — ANSWER ARCHIVE")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   Query: {result.query or 'all'}")
@@ -994,7 +994,7 @@ def format_citation_quality_text(result: CitationQualityReport) -> str:
     lines.append("")
     lines.append("🔍 " * 20)
     lines.append("  GEO CITATION QUALITY — SNAPSHOT ANALYSIS")
-    lines.append("  github.com/auriti-labs/geo-optimizer-skill")
+    lines.append("  github.com/incognito-54/utsushi")
     lines.append("🔍 " * 20)
     lines.append("")
     lines.append(f"   Snapshot ID: {result.snapshot_id}")

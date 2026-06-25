@@ -1,4 +1,4 @@
-"""CLI command: geo citations — one-shot AI citation check (BYO API key)."""
+"""CLI command: utsushi citations — one-shot AI citation check (BYO API key)."""
 
 from __future__ import annotations
 
@@ -19,9 +19,9 @@ _VERDICT_LINES = {
 
 _VERDICT_ADVICE = {
     "strong": "Keep your content fresh and monitor for regressions.",
-    "cited": "Strengthen citability: statistics, quotable passages, llms.txt depth (run: geo audit).",
-    "mentioned_only": "AI learned about you from third parties. Make your own pages the citable source (run: geo audit).",
-    "invisible": "Start with the basics: geo audit --url https://{domain} and fix the HIGH recommendations first.",
+    "cited": "Strengthen citability: statistics, quotable passages, llms.txt depth (run: utsushi audit).",
+    "mentioned_only": "AI learned about you from third parties. Make your own pages the citable source (run: utsushi audit).",
+    "invisible": "Start with the basics: utsushi audit --url https://{domain} and fix the HIGH recommendations first.",
 }
 
 
@@ -95,8 +95,8 @@ def citations(brand, domain, topic, aliases, queries, provider, output_format, o
 
     \b
     Examples:
-      geo citations --brand "GeoReady" --domain geoready.dev --topic "GEO audit tools"
-      geo citations --brand "Acme" --domain acme.com --query "best CRM for startups"
+      utsushi citations --brand "freee" --domain freee.co.jp --topic "クラウド会計ソフト"
+      utsushi citations --brand "Acme" --domain acme.com --query "おすすめのCRMは？"
     """
     resolved_provider, resolved_key = resolve_provider(provider)
     if not resolved_provider or not resolved_key:

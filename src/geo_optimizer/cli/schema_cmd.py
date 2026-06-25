@@ -1,5 +1,5 @@
 """
-CLI command: geo schema
+CLI command: utsushi schema
 
 Manages JSON-LD schema: analyze, generate, inject into HTML, generate Astro snippets.
 """

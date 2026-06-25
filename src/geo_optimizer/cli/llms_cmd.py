@@ -1,5 +1,5 @@
 """
-CLI command: geo llms
+CLI command: utsushi llms
 
 Generates llms.txt from an XML sitemap.
 """
