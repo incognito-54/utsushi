@@ -60,7 +60,7 @@ def _format_text(result) -> str:
     lines.append(_VERDICT_LINES[result.verdict].format(brand=result.brand, domain=result.domain))
     lines.append(f"→ {_VERDICT_ADVICE[result.verdict].format(domain=result.domain)}")
     lines.append("")
-    lines.append("One-shot check. Track citations over time with alerts → https://geoready.dev")
+    lines.append("単発チェックです。競合比較と占有率の推移は → utsushi voice")
     return "\n".join(lines)
 
 
