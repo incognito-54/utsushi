@@ -1,494 +1,171 @@
-<div align="center">
+# Utsushi（映し）
 
-<img src="assets/geoready-logo.svg" alt="GeoReady GEO Optimizer — Answer Engine Optimization toolkit" width="640"/>
+**AIに、どう映っているか。** — 日本語AI回答での自社の「映り」を観測し、引用されやすく磨くオープンソースの AIO / GEO ツール。
 
-### The open-source **Answer Engine Optimization (AEO)** & **Generative Engine Optimization (GEO)** toolkit.
+ChatGPT・Perplexity・Gemini・Claude などのAI回答の中で、あなたのブランドがどう言及・引用されているかを **観測** し、引用されやすくするための **改善** までを **1つのツール** で行います。日本語のAI回答・国内市場に特化しています。
 
-#### Audit, optimize, and track whether **ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews** can crawl, understand, and **cite** your website.
-
-[![PyPI](https://img.shields.io/pypi/v/geo-optimizer-skill?style=flat-square&color=3b82f6)](https://pypi.org/project/geo-optimizer-skill/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![CI](https://github.com/auriti-labs/geo-optimizer-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/auriti-labs/geo-optimizer-skill/actions)
-[![codecov](https://codecov.io/gh/Auriti-Labs/geo-optimizer-skill/branch/main/graph/badge.svg)](https://app.codecov.io/gh/Auriti-Labs/geo-optimizer-skill)
-[![Tests](https://img.shields.io/badge/tests-1720%20passed-22c55e?style=flat-square)](https://github.com/Auriti-Labs/geo-optimizer-skill/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
-[![MCP Compatible](https://img.shields.io/badge/MCP-compatible-8b5cf6?style=flat-square)](https://modelcontextprotocol.io)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/auritidesign)
-
-**One command scores your site 0–100 on AI-search readiness, tells you exactly what to fix, and checks whether AI engines actually cite you.**
-
-[Quick Start](#quick-start) · [Live Demo](https://geoready.dev) · [Pricing](https://geoready.dev/pricing) · [Sign Up](https://app.geoready.dev/signup) · [Documentation](https://auriti-labs.github.io/geo-optimizer-skill/) · [Changelog](CHANGELOG.md)
-
-<img src="assets/demo.gif" alt="geo audit demo — AI visibility score 0-100 with prioritized fixes in one command" width="800"/>
-
-**15 CLI commands** · **8 scoring categories** · **47 research-backed methods** · **7 output formats** · **1,720 tests** · academic foundation ([KDD 2024](https://arxiv.org/abs/2311.09735), [ICLR 2026](https://arxiv.org/abs/2510.11438)) · runs in CI/CD, as a [Python library](#python-api), an [MCP server](#mcp-server), or an [Astro integration](#astro-integration)
-
-</div>
+> AIO = AI Optimization / GEO = Generative Engine Optimization。SEOの「AI検索版」です。
 
 ---
 
-## What is GEO Optimizer?
+## なぜ Utsushi なのか
 
-**GEO Optimizer** is a free, open-source command-line tool (and Python library, MCP server, and [Astro integration](#astro-integration)) that measures how visible your website is to **AI answer engines** — ChatGPT, Perplexity, Google AI Overviews, Gemini, and Claude — and tells you how to get cited by them.
+AI検索（ChatGPTやPerplexity等）で自社がどう扱われるかは、これからのブランドの生命線です。しかし既存ツールには空白がありました。
 
-This discipline goes by several names; this tool covers all of them: **Answer Engine Optimization (AEO)**, **Generative Engine Optimization (GEO)**, **AI SEO**, **LLM SEO**, **AI Search Optimization**, and **AI visibility / LLM visibility** monitoring. If you're searching for an *"open-source AEO tool"*, a *"tool to check if ChatGPT cites my website"*, or an *"llms.txt checker"* — that's this.
+| | 観測 | 改善提案 | 日本語特化 |
+|---|:---:|:---:|:---:|
+| 海外SaaS（otterly 等） | ✅ | △（実行は外部） | ✕（英語前提） |
+| 国内SaaS（ミエルカGEO 等） | ✅ | ⏳（未実装/予定） | ✅ |
+| 既存OSS | ✅ | ✕ | ✕（未検証） |
+| **Utsushi** | ✅ | ✅ | ✅ |
 
-```bash
-# Zero install — score any site against 8 AI-readiness categories
-uvx --from geo-optimizer-skill geo audit --url https://yoursite.com
-```
-
-It scores your site against **47 research-backed methods** ([Princeton KDD 2024](https://arxiv.org/abs/2311.09735), [AutoGEO ICLR 2026](https://arxiv.org/abs/2510.11438)) and generates the exact fixes — robots.txt bot rules, `llms.txt`, JSON-LD schema, and the content patterns models quote.
-
----
-
-## Why AI visibility matters in 2026
-
-AI search engines give one synthesized answer and **cite a handful of sources**. If your site isn't one of them, you're invisible — even if you rank #1 on Google.
-
-```
-User asks ChatGPT: "What's the best mortgage calculator?"
-
-ChatGPT: "According to [Competitor.com], the formula is..."
-          ↑ They get cited. You don't.
-```
-
-- ChatGPT alone serves [**900M weekly users**](https://llmrefs.com/generative-engine-optimization) — a growing share of sessions that used to be Google searches.
-- [**28.3% of ChatGPT's most-cited pages have *zero* organic visibility on Google**](https://llmrefs.com/generative-engine-optimization) (Ahrefs) — AI engines reward different signals than classic SEO.
-- Proper JSON-LD schema lifts LLM extraction accuracy [**from 16% to 54%**](https://dev.to/geobuddy/llmstxt-schema-markup-and-technical-geo-what-actually-works-in-2026-o63) (Semrush test on GPT-4).
-- [**844,000+ sites**](https://webflow.com/blog/llms-txt) already ship an `llms.txt`. Yours?
-
-### Does AI actually cite your brand? Ask it directly.
-
-`geo citations` queries real answer engines with the questions your customers ask, then reports whether your brand is mentioned and your domain is cited as a source — and which competitors get cited instead of you.
-
-<img src="assets/citations.gif" alt="geo citations demo — is your brand cited by ChatGPT and Perplexity?" width="800"/>
+**「日本語で、AIにどう映っているかを見て、引用されるまで磨く」を一気通貫で完結させる初めてのOSS** を目指しています。
 
 ---
 
-## AEO / GEO is not traditional SEO
+## できること
 
-SEO and AEO/GEO answer different questions:
-
-- **SEO** optimizes for ranking and clicks in traditional search result pages — crawlability, backlinks, keyword signals.
-- **AEO / GEO** measures whether an AI answer engine can read, parse, understand, and **cite** your content when generating a response.
-- A site can rank well on Google and still be largely opaque to AI systems — missing structured data, no llms.txt, bot access blocked, thin factual density.
-
-GEO Optimizer focuses on the technical and structural signals AI answer engines use: robots.txt bot permissions, `llms.txt` presence and depth, JSON-LD schema richness, brand entity coherence, multi-page topical authority, and content citability across 47 methods. These complement traditional SEO rather than replacing it.
-
----
-
-## Try it online
-
-| | |
+| コマンド | 何をするか |
 |---|---|
-| **Free audit** | [geoready.dev](https://geoready.dev) — single-URL GEO score, no account required |
-| **Free tools** | [llms.txt generator](https://geoready.dev/tools/llms-txt-generator/) — build a starter llms.txt from your sitemap |
-| **Pricing** | [geoready.dev/pricing](https://geoready.dev/pricing) — plans and feature comparison |
-| **Sign up** | [app.geoready.dev/signup](https://app.geoready.dev/signup) — Pro/Studio/Agency available now |
+| `utsushi run` | **観測 → 監査 → 診断 → 改善提案を1コマンドで**（おすすめ） |
+| `utsushi voice` | 自社 vs 競合の **Share of AI Voice（AI露出占有率）** と推移 |
+| `utsushi citations` | 自社が **AI回答で言及・引用されるか** の単発チェック |
+| `utsushi audit` | サイトの **GEOスコア（100点）** と日本語の改善推奨 |
+| `utsushi fix` | `llms.txt` / JSON-LD スキーマ / `robots.txt` を生成 |
+
+### 観測 → 改善が「繋がる」のが核
+
+```
+観測：「Perplexityで競合だけ引用されている、自社サイトは引用されていない」
+   ↓ なぜ？を監査スコアの欠落カテゴリに紐付け
+診断：「構造化データ（JSON-LD）が 4/16点。FAQPageスキーマ未設置が原因」
+   ↓
+改善：「この JSON-LD を追加してください」→ ファイル生成
+```
+
+観測して終わりでも、提案して終わりでもなく、**AI露出の弱点 → 原因 → 直すファイル** まで1本に繋がります。
 
 ---
 
-## Open-source vs GeoReady Platform
+## インストール
 
-| | GEO Optimizer CLI | GeoReady.dev Free | GeoReady Pro / Studio / Agency |
-|---|---|---|---|
-| **License / access** | MIT, open-source | Free, no account | Self-serve — [sign up](https://app.geoready.dev/signup) |
-| **Core use** | Local audit engine, CI/CD integration, JSON output | Web audit, score preview, educational pages | Monitoring, score history, regression alerts, agency reporting |
-| **Target** | Developers, automation | Developers, SEO specialists | Ongoing clients, multi-site portfolios |
-| **Pricing** | Free forever | Free forever | From $19/month — see [geoready.dev/pricing](https://geoready.dev/pricing) |
-
-The CLI and web audit remain MIT-licensed and free. The GeoReady platform adds server-side continuity — monitoring, history, and team features — that a local CLI cannot provide on its own.
-
----
-
-## Quick Start
+Python 3.9 以上。
 
 ```bash
-pip install geo-optimizer-skill
+git clone https://github.com/incognito-54/utsushi.git
+cd utsushi
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[llm,rich,config]"
 ```
 
-No install? One-shot audit with [uv](https://docs.astral.sh/uv/):
+### APIキー（BYOK / Bring Your Own Key）
+
+観測には各AIエンジンのAPIキーを使います。環境変数で設定してください。
 
 ```bash
-uvx --from geo-optimizer-skill geo audit --url https://yoursite.com
+export PERPLEXITY_API_KEY="pplx-..."   # 推奨：実Web検索に基づき、実際の引用元URLを返す
+# または OPENAI_API_KEY / ANTHROPIC_API_KEY / GROQ_API_KEY
 ```
+
+> **Perplexity Sonar を推奨**します。実際のWeb検索に基づいて回答し、引用元のURLを返すため、「自社サイトが引用されているか」を正確に測れます。
+
+---
+
+## 使い方
+
+### いちばん使うやつ：`utsushi run`
 
 ```bash
-# Audit any site — get a score 0-100 with actionable recommendations
-geo audit --url https://yoursite.com
-
-# Audit a full sitemap and surface weakest pages first
-geo audit --sitemap https://yoursite.com/sitemap.xml --max-urls 25
-
-# Compare before/after versions of a page
-geo diff --before https://yoursite.com/page-old --after https://yoursite.com/page-new
-
-# Save history and detect regressions over time
-geo audit --url https://yoursite.com --save-history --regression
-
-# Show the saved trend for a site
-geo history --url https://yoursite.com
-
-# What changed since the last snapshot? (severity + category deltas; CI: --fail-on warning)
-geo drift --url https://yoursite.com
-
-# Passive AI visibility snapshot for a domain
-geo monitor --domain yoursite.com
-
-# Ask real AI engines: is my brand mentioned? Is my domain cited as a source?
-# BYO API key — PERPLEXITY_API_KEY recommended (real web citations)
-geo citations --brand "YourBrand" --domain yoursite.com --topic "your product category"
-
-# Save or query archived AI answer snapshots
-geo snapshots --query "best GEO tool" --from 2026-03-01 --to 2026-03-30
-
-# Score citation quality inside an archived answer snapshot
-geo snapshots --quality --snapshot-id 12 --target-domain yoursite.com
-
-# Run recurring monitoring and generate an HTML trend report
-geo track --url https://yoursite.com --report --output ./geo-track-report.html
-
-# Auto-generate all missing files (robots.txt, llms.txt, schema, meta)
-geo fix --url https://yoursite.com --apply
-
-# Generate llms.txt from sitemap
-geo llms --base-url https://yoursite.com --output ./public/llms.txt
-
-# Generate JSON-LD schema
-geo schema --type faq --url https://yoursite.com
+utsushi run --brand "freee" --domain freee.co.jp --topic "クラウド会計ソフト" \
+  --competitor "マネーフォワード|マネフォ@moneyforward.com" \
+  --competitor "弥生|弥生会計@yayoi-kk.co.jp"
 ```
 
----
+出力（日本語レポート）:
 
-## What it checks
+```
+════════════════════════════════════════════════════════════
+ Utsushi（映し）レポート — 「クラウド会計ソフト」
+ ブランド: freee / freee.co.jp
+════════════════════════════════════════════════════════════
 
-| Area | Points | What GEO Optimizer looks for |
-|------|--------|------------------------------|
-| **Robots.txt** | /18 | 27 AI bots across 3 tiers (training, search, user). Citation bots explicitly allowed? |
-| **llms.txt** | /18 | Present, has H1 + blockquote, sections, links, depth. Companion llms-full.txt? |
-| **Schema JSON-LD** | /16 | WebSite, Organization, FAQPage, Article. Schema richness (5+ attributes)? |
-| **Meta Tags** | /14 | Title, description, canonical, Open Graph complete? |
-| **Content** | /12 | H1, statistics, external citations, heading hierarchy, lists/tables, front-loading? |
-| **Brand & Entity** | /10 | Brand name coherence, Knowledge Graph links (Wikipedia/Wikidata/LinkedIn/Crunchbase), about page, geo signals, topic authority |
-| **Signals** | /6 | `<html lang>`, RSS/Atom feed, dateModified freshness? |
-| **AI Discovery** | /6 | `.well-known/ai.txt`, `/ai/summary.json`, `/ai/faq.json`, `/ai/service.json`? |
+【観測】AIにどう映っているか
+  Share of AI Voice（回答3件）:
+    1. freee ★            占有率  41%  言及率 100%
+    2. マネーフォワード      占有率  34%  言及率 100%
+    3. 弥生               占有率  24%  言及率 100%
+  自社ドメイン引用: ✅ 1/3 回答
 
-**Score bands:** 86-100 Excellent · 68-85 Good · 36-67 Foundation · 0-35 Critical
+【監査】GEOスコア 47/100 (foundation)
+  弱点カテゴリ:
+    - llms.txt（AI向けインデックス）: 0/18点
+    - 構造化データ（JSON-LD）: 8/16点
 
-**Bonus checks** (informational, do not affect score):
+【診断】観測 → 原因 → 改善
+  🟡 1. llms.txt に改善余地（0/18点）
+      改善: llms.txt を設置し、主要ページを構造化してAIに案内する
+  ...
 
-| Check | What it detects |
-|-------|-----------------|
-| **CDN Crawler Access** | Does Cloudflare/Akamai/Vercel block GPTBot, ClaudeBot, PerplexityBot? |
-| **JS Rendering** | Is content accessible without JavaScript? SPA framework detection |
-| **WebMCP Readiness** | Chrome WebMCP support: `registerTool()`, `toolname` attributes, `potentialAction` schema |
-| **Negative Signals** | 8 anti-citation signals: CTA overload, popups, thin content, keyword stuffing, missing author, boilerplate ratio |
-| **Prompt Injection Detection** | 8 manipulation patterns: hidden text, invisible Unicode, LLM instructions, HTML comment injection, monochrome text, micro-font, data-attr injection, aria-hidden abuse |
-| **Trust Stack Score** | 5-layer trust aggregation (Technical, Identity, Social, Academic, Consistency) — composite grade A-F |
-| **RAG Chunk Readiness** | Content segmentation for RAG retrieval: section word counts, definition openings, heading boundaries, anchor sentences `🆕 v4.7` |
-| **Content Decay Prediction** | Detects temporal, statistical, version, event, and price decay patterns — evergreen score 0-100 `🆕 v4.7` |
-| **Platform Citation Profile** | Per-platform readiness scores for ChatGPT, Perplexity, Google AI `🆕 v4.7` |
-| **Multimodal Readiness** | Image alt coverage, captions, VideoObject/AudioObject schema, subtitle tracks, transcripts — the text scaffolding multimodal engines (Gemini, GPT-4o) need `🆕` |
+【次の一手】
+  - utsushi fix --url https://freee.co.jp  … llms.txt/スキーマ/robots.txt を生成
+```
 
-Plus a separate **Citability Score** (0-100) measuring content quality across 47 methods:
-Quotation +41% · Statistics +33% · Fluency +29% · Cite Sources +27% · and 43 more.
+### 競合比較だけ：`utsushi voice`
 
-### Additional tools
+同一の日本語クエリセットで自社と競合の占有率を測り、実行のたびに記録して推移を追えます。
 
 ```bash
-geo coherence --sitemap https://example.com/sitemap.xml  # Cross-page terminology consistency
-geo logs --file access.log                                # AI Crawler Activity — crawler evidence from user-agent logs
-geo access --url https://example.com                      # Agent Access Audit — browser vs AI bot access simulation
-geo citations --brand "Acme" --domain acme.com            # AI Citation Check — are you cited by answer engines? (BYO key)
-geo authority --sitemap https://example.com/sitemap.xml   # Topic Authority — multi-page entity coverage, clusters, pillars
-geo drift --url https://example.com                        # Semantic Drift — what changed since the last snapshot
+utsushi voice --brand "freee" --domain freee.co.jp --topic "クラウド会計ソフト" \
+  --competitor "マネーフォワード|マネフォ"
 ```
 
-**Topic authority** — AI engines map entities and multi-page coverage, not single pages. `geo authority` clusters your site by topic and scores depth, interlinking, and pillar pages:
+`--competitor` は `名前|別名@ドメイン` 形式（別名・ドメインは任意）。
 
-<img src="assets/authority.gif" alt="geo authority demo — site-level topical authority score and recommendations" width="800"/>
-
-GEO Optimizer checks whether websites can be **crawled, understood, cited, and monitored** by AI answer engines:
-
-- **Crawled** — robots.txt, CDN access, AI-bot reachability
-- **Understood** — schema, llms.txt, content structure
-- **Cited** — citability signals across 47 research-backed methods
-- **Monitored** — `geo logs` (crawler evidence) and `geo access` (access simulation)
-
-Note on wording: AI Crawler Activity reports crawler evidence from server-log user-agents. Agent Access Audit reports *citation readiness* (whether bots can reach and parse the page). For actual answer-engine checking — "does the AI mention my brand and cite my domain?" — use `geo citations` with your own API key (Perplexity Sonar returns the real source URLs; OpenAI/Anthropic/Groq reveal parametric brand knowledge).
-
-Optional LLM-powered analysis (`pip install geo-optimizer-skill[llm]`):
-brand sentiment, citation attribution, multi-turn persistence, cross-platform citation map, prompt library.
-
----
-
-## Output formats
+### 単発の引用チェック：`utsushi citations`
 
 ```bash
-geo audit --url https://example.com --format text     # Human-readable (default)
-geo audit --url https://example.com --format json      # Machine-readable
-geo audit --sitemap https://example.com/sitemap.xml    # Batch sitemap audit (text)
-geo audit --sitemap https://example.com/sitemap.xml --format json  # Batch sitemap audit (JSON)
-geo audit --url https://example.com --format rich      # Colored terminal
-geo audit --url https://example.com --format html      # Self-contained report
-geo audit --url https://example.com --format sarif     # GitHub Code Scanning
-geo audit --url https://example.com --format junit     # Jenkins, GitLab CI
-geo audit --url https://example.com --format github    # GitHub Actions annotations
-geo monitor --domain example.com                       # Passive AI visibility readiness
-geo snapshots --query "best GEO tool"                 # Saved AI answer archive
-geo snapshots --quality --snapshot-id 12              # Citation quality tiers for a saved answer
-geo history --url https://example.com                  # Saved score trend
-geo track --url https://example.com --report           # Monitoring HTML report
+utsushi citations --brand "freee" --domain freee.co.jp --topic "クラウド会計ソフト" --alias "フリー"
 ```
 
-The JSON output format is intended to remain stable across minor versions and acts as the machine-readable integration contract for the GeoReady platform.
+「言及されているが引用されていない（MENTIONED ONLY）」のように、AIがブランドを知っているのに自社サイトを出典として引いていない状態を可視化します。
 
 ---
 
-## CI/CD Integration — fail the build when AI-readiness drops
+## 日本語特化のポイント
 
-Treat AI visibility like test coverage: gate every deploy on it. The GitHub Action scores your site, fails the build below a threshold, and uploads results to the Security tab.
-
-```yaml
-# .github/workflows/geo.yml
-- uses: Auriti-Labs/geo-optimizer-skill@v4.14.0
-  with:
-    url: https://yoursite.com
-    min-score: 70        # Fail the build if the GEO score drops below 70
-    format: sarif        # Upload findings to the GitHub Security tab
-```
-
-Works with GitHub Actions, GitLab CI, Jenkins, CircleCI, and any CI that runs Python. For longitudinal checks, persist snapshots and **fail on regression or semantic drift**:
-
-```bash
-geo audit --url https://yoursite.com --save-history --regression
-geo drift --url https://yoursite.com --fail-on warning   # exit non-zero if signals degraded
-```
+- **日本語クエリセット**：「{topic}でおすすめは？」「{brand}の評判は？」など、日本人が実際にAIへ投げる質問を意図別（発見/比較/推奨/代替/評判）に用意
+- **表記ゆれに強い照合**：NFKC正規化（全角/半角・カナ統一）＋エイリアスで、`ＡＣＭＥ`・`ｱｸﾒ`・`マネフォ` などを同一ブランドとして判定
+- **日本語の引用シグナル検出**：出典提示（「〜によると」「調査では」）、統計（割/件/倍/％）、引用（「…」と〜が述べた）、論理接続（したがって/一方）など、AIに引用されやすい日本語の書き方を採点
+- **日本語の改善提案**：そのまま行動に移せる日本語の推奨アクション
 
 ---
 
-## MCP Server
+## スコアリングの根拠
 
-Use GEO Optimizer from Claude, Cursor, Windsurf, or any MCP client:
-
-```bash
-pip install geo-optimizer-skill[mcp]
-claude mcp add geo-optimizer -- geo-mcp
-```
-
-Then ask: *"audit my site and fix what's missing"*
-
-| Tool | Purpose |
-|------|---------|
-| `geo_audit` | Full audit with score + recommendations |
-| `geo_fix` | Generate fix files |
-| `geo_llms_generate` | Generate llms.txt |
-| `geo_citability` | Content citability analysis (47 methods) |
-| `geo_schema_validate` | Validate JSON-LD |
-| `geo_compare` | Compare multiple sites |
-| `geo_gap_analysis` | Explain the gap between two sites and prioritize fixes |
-| `geo_ai_discovery` | Check AI discovery endpoints |
-| `geo_check_bots` | Check bot access via robots.txt |
-| `geo_trust_score` | 5-layer trust signal aggregation |
-| `geo_negative_signals` | 8 anti-citation signal detection |
-| `geo_factual_accuracy` | Audit unsourced claims, contradictions, and broken citations |
+改善側の指標は査読付き研究（[GEO: Generative Engine Optimization, Princeton 等, KDD 2024](https://arxiv.org/abs/2311.09735)）に基づきます。出典・統計・引用の追加がAI回答での可視性を最大40%向上させる一方、キーワードの詰め込みは逆効果という知見を採点に反映しています。
 
 ---
 
-## Use as AI Context
+## 技術構成
 
-Load the right file into your AI assistant for GEO expertise:
-
-| Platform | File |
-|----------|------|
-| Claude Projects | [`ai-context/claude-project.md`](ai-context/claude-project.md) |
-| ChatGPT Custom GPT | [`ai-context/chatgpt-custom-gpt.md`](ai-context/chatgpt-custom-gpt.md) |
-| Cursor | [`ai-context/cursor.mdc`](ai-context/cursor.mdc) |
-| Windsurf | [`ai-context/windsurf.md`](ai-context/windsurf.md) |
-| Kiro | [`ai-context/kiro-steering.md`](ai-context/kiro-steering.md) |
+- Python 3.9+ / Click（CLI）
+- 観測：BYOKで各AIエンジンを照会（Perplexity Sonar 等）
+- 時系列：SQLite（`~/.geo-optimizer/voice.db`）で日次スナップショット
+- 監査：HTML取得 → 8カテゴリ100点スコアリング ＋ 引用されやすさ（citability）検出
 
 ---
 
-## Internal Skill System
+## ライセンスと帰属
 
-The repository now includes a structured internal skill catalog for maintainers at [`src/geo_optimizer/skills/catalog/`](src/geo_optimizer/skills/catalog/) plus validation rules and examples. See [`docs/skill-system.md`](docs/skill-system.md) for the v1 architecture.
+MIT License。
 
----
-
-## Python API
-
-```python
-from geo_optimizer import audit
-
-result = audit("https://example.com")
-print(result.score)                      # 85
-print(result.band)                       # "good"
-print(result.citability.total_score)     # 72
-print(result.score_breakdown)            # {"robots": 18, "llms": 14, ...}
-print(result.recommendations)            # ["Add FAQPage schema..."]
-```
-
-Async variant:
-
-```python
-from geo_optimizer import audit_async
-result = await audit_async("https://example.com")
-```
+Utsushi は [geo-optimizer-skill](https://github.com/Auriti-Labs/geo-optimizer-skill)（MIT, Juan Camilo Auriti）のフォークで、日本市場向けに観測・改善・推奨を日本語化・拡張したものです。詳細は [`NOTICE`](NOTICE) を参照してください。上流の英語READMEは [`docs/README.upstream.en.md`](docs/README.upstream.en.md) に保存しています。
 
 ---
 
-## Show your GEO score
+## ロードマップ
 
-Add a live GEO score badge to your README — like a coverage badge, but for AI visibility:
-
-![GEO Score](https://geoready.dev/badge?url=https://geoready.dev)
-
-```markdown
-[![GEO Score](https://geoready.dev/badge?url=https://yoursite.com)](https://geoready.dev?utm_source=badge)
-```
-
-HTML variant for docs sites:
-
-```html
-<a href="https://geoready.dev?utm_source=badge"><img src="https://geoready.dev/badge?url=https://yoursite.com" alt="GEO Score"></a>
-```
-
-Colors: 86-100 green · 68-85 cyan · 36-67 yellow · 0-35 red. Re-audited and cached hourly — improve your site, watch the badge change. No account needed.
-
----
-
-## Astro Integration
-
-Make an Astro site GEO-ready at build time — generates `llms.txt`,
-`/.well-known/ai.txt`, and `/ai/summary.json` from your built routes
-(never overwrites hand-curated files):
-
-```js
-// astro.config.mjs
-import geoReady from 'astro-geoready';
-export default defineConfig({
-  site: 'https://yoursite.com',
-  integrations: [geoReady({ siteName: 'Your Site' })],
-});
-```
-
-See [`integrations/astro-geoready/`](integrations/astro-geoready/) — geoready.dev itself builds with it.
-
----
-
-## Plugin System
-
-Extend the audit with custom checks via entry points:
-
-```toml
-[project.entry-points."geo_optimizer.checks"]
-my_check = "mypackage:MyCheck"
-```
-
-See [`examples/example_plugin.py`](examples/example_plugin.py) for a working example.
-
----
-
-## Research Foundation
-
-| Paper | Venue | Key Finding |
-|-------|-------|-------------|
-| [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) | **KDD 2024** | 9 methods tested on 10k queries. Cite Sources: +115%, Statistics: +40% |
-| [AutoGEO](https://arxiv.org/abs/2510.11438) | **ICLR 2026** | Automatic rule extraction. +50.99% over Princeton baseline |
-| [C-SEO Bench](https://arxiv.org/abs/2506.11097) | **2025** | Most content manipulation is ineffective. Infrastructure matters most |
-
-We focus on **technical infrastructure** (robots.txt, llms.txt, schema, meta) over content rewriting. The research confirms: if crawlers can't find and parse your content, prose optimization doesn't matter.
-
-GEO Optimizer translates these findings into technical and content-level signals that can be operationally audited and tracked over time.
-
----
-
-## Roadmap
-
-This project follows a deliberate release cadence — focused waves, not noisy patches.
-
-| Version | Window | Codename | Status |
-|---------|--------|----------|--------|
-| v4.10.0 | Apr 2026 | Veil | Shipped |
-| v4.11.0 | May 2026 | Static | Shipped |
-| v4.12.0 | May 2026 | Ledger | Shipped |
-| v4.13.0 | Jun 2026 | Echo | Shipped |
-| v4.14.0 | Jun 2026 | Quiet Glass | Shipped |
-| v4.15.0-rc1 | Jan 2027 | Threshold | Planned |
-| v4.15.0-rc2 / v4.16.0 | Mar 2027 | Pale Signal | Planned |
-| v5.0.0 | May 2027 | Black Archive | Exploring |
-
-Next focus areas: signal architecture, retrieval surface analysis, scoring recalibration, and structural pattern recognition. The v5.0 cycle represents a broader architectural evolution.
-
-Full release calendar, philosophy, and direction → [docs/ROADMAP.md](docs/ROADMAP.md)
-
----
-
-## FAQ
-
-**What is Answer Engine Optimization (AEO)?**
-AEO is the practice of structuring your website so AI answer engines — ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude — can find, understand, and cite it as the direct answer to a user's question. It is also called Generative Engine Optimization (GEO), AI SEO, LLM SEO, or AI Search Optimization. GEO Optimizer audits and scores your site for all of it.
-
-**How do I check if ChatGPT or Perplexity cites my website?**
-Run `geo citations --brand "Your Brand" --domain yoursite.com` with a Perplexity or OpenAI API key. It asks the engine customer-style questions and reports whether your brand is mentioned, whether your domain is cited as a source, and which competitors are cited instead. No account needed for the [free web version](https://geoready.dev/tools/ai-citation-checker/).
-
-**Is this an llms.txt generator and checker?**
-Yes. `geo llms` generates an `llms.txt` from your sitemap, the audit scores its presence and depth, and the [Astro integration](#astro-integration) creates one at build time. There's also a [free online llms.txt generator](https://geoready.dev/tools/llms-txt-generator/).
-
-**Is it free and open source?**
-Yes — MIT licensed, free forever via `pip install geo-optimizer-skill` or `uvx`. The hosted [GeoReady](https://geoready.dev) platform adds continuous monitoring, score history, citation tracking, and team features on top of the same engine.
-
-**Which AI engines does it cover?**
-ChatGPT (GPTBot, OAI-SearchBot), Perplexity (PerplexityBot), Claude (ClaudeBot, anthropic-ai), Google (Google-Extended, Gemini), plus 27 AI bots total and per-platform readiness profiles for ChatGPT, Perplexity, and Google AI Overviews.
-
-**How is it different from a traditional SEO tool?**
-Traditional SEO tools optimize for Google rankings and backlinks. GEO Optimizer measures AI *citation readiness* — whether answer engines can crawl, parse, and quote your content — using signals (llms.txt, AI-bot access, schema richness, citability, topical authority) that classic SEO ignores.
-
----
-
-## Security
-
-All URL inputs are validated against private IP ranges (RFC 1918, loopback, link-local, cloud metadata) with DNS pinning before any request. See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
-
----
-
-## Contributing
-
-```bash
-git clone https://github.com/YOUR_USERNAME/geo-optimizer-skill.git
-cd geo-optimizer-skill && pip install -e ".[dev]"
-pytest tests/ -v   # 1720 tests, all mocked
-```
-
-[Bug reports](https://github.com/Auriti-Labs/geo-optimizer-skill/issues/new?template=bug_report.yml) · [Feature requests](https://github.com/Auriti-Labs/geo-optimizer-skill/issues/new?template=feature_request.yml) · [CONTRIBUTING.md](CONTRIBUTING.md)
-
----
-
-<div align="center">
-
-Run the [CLI locally](#quick-start), try the [free audit online](https://geoready.dev), see [pricing](https://geoready.dev/pricing), or [sign up](https://app.geoready.dev/signup) for Pro monitoring.
-
----
-
-**MIT License** · Built by [Auriti Labs](https://github.com/auriti-labs)
-
-If this saved you time, a star helps others find it.
-
-[![Star on GitHub](https://img.shields.io/github/stars/auriti-labs/geo-optimizer-skill?style=for-the-badge&color=facc15&logo=github&label=Star)](https://github.com/auriti-labs/geo-optimizer-skill/stargazers)
-
-The open-source engine for **Answer Engine Optimization** — get your site cited by ChatGPT, Perplexity, and Gemini.
-
-</sub>
-
-</div>
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=Auriti-Labs%2Fgeo-optimizer-skill&type=timeline&logscale=&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=Auriti-Labs/geo-optimizer-skill&type=timeline&theme=dark&logscale&legend=bottom-right" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=Auriti-Labs/geo-optimizer-skill&type=timeline&logscale&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=Auriti-Labs/geo-optimizer-skill&type=timeline&logscale&legend=bottom-right" />
- </picture>
-</a>
+- [ ] Google AI Overviews / AI Mode のトラッキング（UIキャプチャ）
+- [ ] 業種別の日本語クエリテンプレート集
+- [ ] 占有率推移のグラフ／Webダッシュボード
+- [ ] 日本語コンテンツ向けの可読性スコア
