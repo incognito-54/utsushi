@@ -21,7 +21,7 @@ def main(host, port, reload):
     try:
         import uvicorn
     except ImportError as exc:
-        click.echo("uvicorn not installed. Use: pip install utsushi[web]", err=True)
+        click.echo("uvicorn not installed. Use: pip install -e '.[web]'", err=True)
         raise SystemExit(1) from exc
 
     click.echo(f"Utsushi Web Demo: http://{host}:{port}")

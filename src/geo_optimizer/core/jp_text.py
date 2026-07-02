@@ -32,6 +32,23 @@ def normalize_jp(text: str) -> str:
     return unicodedata.normalize("NFKC", text)
 
 
+# 英数字のみのterm（境界ガードを付ける対象）
+_ASCII_TERM_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .&'\-]*$")
+
+
+def _term_pattern(term: str) -> str:
+    """1つのterm用のパターン。英数字のみのtermには語境界ガードを付ける。
+
+    日本語は分かち書きしないため境界を要求しないが、ラテン文字ブランド
+    （Box, Notion等）は無関係な英単語の内部（Boxing, Notions）で誤ヒット
+    しないよう、前後が英数字でないことを要求する。
+    """
+    esc = re.escape(term)
+    if _ASCII_TERM_RE.match(term):
+        return rf"(?<![A-Za-z0-9]){esc}(?![A-Za-z0-9])"
+    return esc
+
+
 def build_brand_pattern(brand: str, aliases: tuple[str, ...] = ()) -> re.Pattern[str]:
     """ブランド名＋エイリアスを1つの正規表現にまとめる（NFKC正規化済みテキスト向け）。
 
@@ -41,7 +58,7 @@ def build_brand_pattern(brand: str, aliases: tuple[str, ...] = ()) -> re.Pattern
     unique = sorted(set(terms), key=len, reverse=True)
     if not unique:
         return re.compile(r"(?!x)x")  # 何にもマッチしないパターン
-    return re.compile("|".join(re.escape(t) for t in unique), re.IGNORECASE)
+    return re.compile("|".join(_term_pattern(t) for t in unique), re.IGNORECASE)
 
 
 def brand_mention_count(text: str, brand: str, aliases: tuple[str, ...] = ()) -> int:

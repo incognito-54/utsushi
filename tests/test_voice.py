@@ -37,11 +37,13 @@ class TestShareOfVoice:
             )
         assert result.checked and result.skipped_reason is None
         assert result.queries_run == 3
-        # freee: 3言及, マネフォ:1, 弥生:1 → 合計5
+        # 言及回答数: freee=2(回答1,3), マネフォ=1, 弥生=1 → 合計4
+        # share_of_voice は回答数ベース（連呼に支配されない）
         own = next(b for b in result.brands if b.is_own)
         assert own.brand == "freee"
-        assert own.mention_count == 3
-        assert own.share_of_voice == 0.6  # 3/5
+        assert own.mention_count == 3  # 回数は参考値として保持
+        assert own.answers_mentioning == 2
+        assert own.share_of_voice == 0.5  # 2/4
         assert own.citation_count == 1
         # share_of_voice 降順で先頭が自社
         assert result.brands[0].is_own

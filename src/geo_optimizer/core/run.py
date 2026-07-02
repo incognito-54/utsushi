@@ -130,9 +130,9 @@ def diagnose(voice: ShareOfVoiceResult | None, audit: AuditResult | None) -> lis
                 )
             )
 
-        # 競合に占有率で負けている場合
+        # 競合に占有率で負けている場合（同率はソート順の偶然なので診断しない）
         top = voice.brands[0] if voice.brands else None
-        if top is not None and not top.is_own and own is not None:
+        if top is not None and not top.is_own and own is not None and top.share_of_voice > own.share_of_voice:
             diagnoses.append(
                 Diagnosis(
                     headline=f"AI露出で競合「{top.brand}」が上回っている（{int(top.share_of_voice * 100)}% vs 自社{int(own.share_of_voice * 100)}%）",

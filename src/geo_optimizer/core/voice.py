@@ -9,7 +9,7 @@ BYOK: PERPLEXITY_API_KEY（推奨：実Web引用）/ OPENAI_API_KEY / ANTHROPIC_
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from geo_optimizer.core.citations import _QUERY_TEMPLATES, _domains_in_text, normalize_domain
 from geo_optimizer.core.jp_text import build_brand_pattern, normalize_jp
@@ -24,6 +24,20 @@ class Competitor:
     name: str
     aliases: tuple[str, ...] = ()
     domain: str = ""
+
+
+def parse_competitor_spec(spec: str) -> Competitor:
+    """CLIの '名前|別名1|別名2@domain' 形式をパースする。
+
+    例: "マネーフォワード|マネフォ@moneyforward.com"
+        → name=マネーフォワード, aliases=(マネフォ,), domain=moneyforward.com
+    """
+    domain = ""
+    if "@" in spec:
+        spec, domain = spec.rsplit("@", 1)
+    parts = [p.strip() for p in spec.split("|") if p.strip()]
+    name = parts[0] if parts else spec.strip()
+    return Competitor(name=name, aliases=tuple(parts[1:]), domain=domain.strip())
 
 
 @dataclass
@@ -128,7 +142,10 @@ def run_share_of_voice(
             queries=query_list,
         )
 
-    total_mentions = sum(t.mention_count for t in tallies)
+    # Share of AI Voice は「言及した回答数」ベースで算出する。
+    # 言及回数の総和ベースだと1回答内の連呼（同じ回答で5回名前が出る等）に
+    # 支配され「露出の占有率」としてミスリードになるため。
+    total_answers_mentioning = sum(t.answers_mentioning for t in tallies)
     brands = [
         BrandVoice(
             brand=t.brand,
@@ -137,7 +154,9 @@ def run_share_of_voice(
             answers_mentioning=t.answers_mentioning,
             mention_rate=round(t.answers_mentioning / answered, 2),
             citation_count=t.citation_count,
-            share_of_voice=round(t.mention_count / total_mentions, 2) if total_mentions else 0.0,
+            share_of_voice=(
+                round(t.answers_mentioning / total_answers_mentioning, 2) if total_answers_mentioning else 0.0
+            ),
         )
         for t in tallies
     ]

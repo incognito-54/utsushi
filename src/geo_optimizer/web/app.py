@@ -1159,7 +1159,7 @@ async def audit_pdf(
     except ImportError as exc:
         raise HTTPException(
             status_code=501,
-            detail="PDF generation not available. Install weasyprint: pip install utsushi[pdf]",
+            detail="PDF generation not available. Install weasyprint: pip install -e '.[pdf]'",
         ) from exc
 
     # Cache o audit

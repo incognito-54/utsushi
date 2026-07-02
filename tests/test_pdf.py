@@ -7,6 +7,7 @@ correttamente l'assenza di weasyprint.
 
 from __future__ import annotations
 
+import re
 import sys
 from unittest.mock import MagicMock, patch
 
@@ -80,7 +81,7 @@ class TestPdfFormatterImportError:
 
             from geo_optimizer.cli.pdf_formatter import format_audit_pdf
 
-            with pytest.raises(ImportError, match=r"pip install utsushi\[pdf\]"):
+            with pytest.raises(ImportError, match=re.escape("pip install -e '.[pdf]'")):
                 format_audit_pdf(result)
 
 

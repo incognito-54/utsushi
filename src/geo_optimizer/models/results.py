@@ -789,11 +789,11 @@ class BrandVoice:
 
     brand: str = ""
     is_own: bool = False
-    mention_count: int = 0  # 全回答を通じた言及回数の合計
-    answers_mentioning: int = 0  # 言及した回答数（rate算出用）
+    mention_count: int = 0  # 全回答を通じた言及回数の合計（参考値）
+    answers_mentioning: int = 0  # 言及した回答数（rate/share算出の基礎）
     mention_rate: float = 0.0  # answers_mentioning / queries_run (0-1)
-    citation_count: int = 0  # 自社ドメインが引用された回答数（自社のみ）
-    share_of_voice: float = 0.0  # mention_count / 全ブランド言及合計 (0-1)
+    citation_count: int = 0  # 自ドメインが引用された回答数
+    share_of_voice: float = 0.0  # answers_mentioning / 全ブランドの言及回答数合計 (0-1)
 
 
 @dataclass

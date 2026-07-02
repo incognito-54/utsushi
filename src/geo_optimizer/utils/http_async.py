@@ -8,7 +8,7 @@ Implements anti-SSRF protection with manual redirect: each redirect
 is revalidated with validate_public_url() before following it (fix #179).
 
 Requires httpx as an optional dependency:
-    pip install utsushi[async]
+    pip install -e '.[async]'
 """
 
 from __future__ import annotations

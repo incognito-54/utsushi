@@ -9,23 +9,8 @@ from dataclasses import asdict
 import click
 
 from geo_optimizer.core.citations import normalize_domain, resolve_provider
-from geo_optimizer.core.voice import Competitor, run_share_of_voice
+from geo_optimizer.core.voice import parse_competitor_spec, run_share_of_voice
 from geo_optimizer.core.voice_history import VoiceStore
-
-
-def _parse_competitor(spec: str) -> Competitor:
-    """'名前|別名1|別名2@domain' 形式をパースする。
-
-    例: "マネーフォワード|マネフォ@moneyforward.com"
-        → name=マネーフォワード, aliases=(マネフォ,), domain=moneyforward.com
-    """
-    domain = ""
-    if "@" in spec:
-        spec, domain = spec.rsplit("@", 1)
-    parts = [p.strip() for p in spec.split("|") if p.strip()]
-    name = parts[0] if parts else spec.strip()
-    aliases = tuple(parts[1:])
-    return Competitor(name=name, aliases=aliases, domain=domain.strip())
 
 
 def _format_text(result, trend: list[tuple[str, float, float]], runs: int) -> str:
@@ -109,7 +94,7 @@ def voice(brand, topic, domain, aliases, competitors, queries, provider, no_save
         )
         sys.exit(1)
 
-    comp_list = [_parse_competitor(c) for c in competitors]
+    comp_list = [parse_competitor_spec(c) for c in competitors]
     result = run_share_of_voice(
         brand,
         topic=topic,

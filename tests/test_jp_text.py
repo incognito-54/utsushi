@@ -40,6 +40,14 @@ class TestNormalizeAndMatch:
     def test_english_backward_compat(self):
         assert brand_mentioned("Acme is one option.", "Acme")
 
+    def test_latin_brand_not_matched_inside_word(self):
+        # 英字ブランドは無関係な英単語の内部で誤ヒットしない（境界ガード）
+        assert not brand_mentioned("Boxing news today", "Box")
+        assert not brand_mentioned("Use a Notebook app", "Note")
+        assert brand_mentioned("Box is a storage service", "Box")
+        # 日本語文中の英字ブランドは前後が非英数字なので従来どおりヒット
+        assert brand_mentioned("freeeと弥生が定番です", "freee")
+
 
 class TestQuickSentiment:
     def test_japanese_positive(self):

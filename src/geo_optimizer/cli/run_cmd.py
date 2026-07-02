@@ -10,7 +10,7 @@ import click
 
 from geo_optimizer.core.citations import normalize_domain, resolve_provider
 from geo_optimizer.core.run import _CATEGORY_JA, _CATEGORY_MAX, run_utsushi
-from geo_optimizer.core.voice import Competitor
+from geo_optimizer.core.voice import parse_competitor_spec
 from geo_optimizer.core.voice_history import VoiceStore
 
 _SEV_ICON = {"high": "🔴", "medium": "🟡", "low": "⚪"}
@@ -123,7 +123,7 @@ def run(brand, topic, domain, aliases, competitors, queries, no_audit, no_save, 
         )
         sys.exit(1)
 
-    comp_list = [_parse_competitor(c) for c in competitors]
+    comp_list = [parse_competitor_spec(c) for c in competitors]
     result = run_utsushi(
         brand,
         topic=topic,
@@ -154,13 +154,3 @@ def run(brand, topic, domain, aliases, competitors, queries, no_audit, no_save, 
 
     if result.skipped_reason:
         sys.exit(1)
-
-
-def _parse_competitor(spec: str) -> Competitor:
-    """'名前|別名1|別名2@domain' 形式をパースする（voice_cmd と同仕様）。"""
-    domain = ""
-    if "@" in spec:
-        spec, domain = spec.rsplit("@", 1)
-    parts = [p.strip() for p in spec.split("|") if p.strip()]
-    name = parts[0] if parts else spec.strip()
-    return Competitor(name=name, aliases=tuple(parts[1:]), domain=domain.strip())

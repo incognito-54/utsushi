@@ -4,7 +4,7 @@ GEO Audit — Embedding Proximity Score (#354).
 Simulates RAG retrieval by computing cosine similarity between page chunks
 and representative queries using sentence-transformers.
 
-Requires: pip install utsushi[embedding]
+Requires: pip install -e '.[embedding]'
 Gracefully skips when sentence-transformers is not installed.
 """
 
@@ -52,7 +52,7 @@ def audit_embedding_proximity(
     except ImportError:
         return EmbeddingProximityResult(
             checked=True,
-            skipped_reason="sentence-transformers not installed (pip install utsushi[embedding])",
+            skipped_reason="sentence-transformers not installed (pip install -e '.[embedding]')",
         )
 
     body = (soup_clean or soup).find("body") if soup else None

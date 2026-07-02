@@ -905,7 +905,7 @@ async def run_full_audit_async(url: str, project_config=None) -> AuditResult:
         url: URL of the site to analyze.
         project_config: Optional ProjectConfig — if it has extra_bots, merges them with AI_BOTS.
 
-    Requires: pip install utsushi[async]
+    Requires: pip install -e '.[async]'
     """
     _t0 = time.perf_counter()
     from bs4 import BeautifulSoup

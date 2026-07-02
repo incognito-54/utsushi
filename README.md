@@ -2,7 +2,9 @@
 
 **AIに、どう映っているか。** — 日本語AI回答での自社の「映り」を観測し、引用されやすく磨くオープンソースの AIO / GEO ツール。
 
-ChatGPT・Perplexity・Gemini・Claude などのAI回答の中で、あなたのブランドがどう言及・引用されているかを **観測** し、引用されやすくするための **改善** までを **1つのツール** で行います。日本語のAI回答・国内市場に特化しています。
+ChatGPT・Perplexity・Claude などのAI回答の中で、あなたのブランドがどう言及・引用されているかを **観測** し、引用されやすくするための **改善** までを **1つのツール** で行います。日本語のAI回答・国内市場に特化しています。
+
+**対応プロバイダ（観測）**: Perplexity（推奨）/ OpenAI / Anthropic / Groq — いずれも BYOK（自分のAPIキー）。Gemini・Google AI Overviews は未対応で、[ロードマップ](#ロードマップ)に含まれています。
 
 > AIO = AI Optimization / GEO = Generative Engine Optimization。SEOの「AI検索版」です。
 

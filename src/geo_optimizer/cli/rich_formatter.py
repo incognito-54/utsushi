@@ -2,7 +2,7 @@
 Rich formatter for premium CLI output — design v2.
 
 Requires ``rich`` as an optional dependency:
-    pip install utsushi[rich]
+    pip install -e '.[rich]'
 
 Design: immersive dashboard with gradient, large gauge, stacked bar
 for category breakdown, detailed cards with micro-bar, and motivational footer.

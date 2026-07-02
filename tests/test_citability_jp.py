@@ -47,6 +47,14 @@ class TestJapaneseQuoteAttribution:
         # 出典のない裸の鉤括弧は引用属性として拾わない
         assert not c._QUOTE_ATTRIBUTION_RE.search("彼は「やあ」と言った程度の短文")
 
+    def test_paren_without_source_marker_not_matched(self):
+        # 出典らしさのない丸括弧（補足・ふりがな）は引用属性として拾わない
+        assert not c._QUOTE_ATTRIBUTION_RE.search("「商品名はとても良い品質です」(補足)")
+        assert not c._QUOTE_ATTRIBUTION_RE.search("「これは長めのテスト文章です」（ふりがな）")
+
+    def test_paren_with_source_marker_matched(self):
+        assert c._QUOTE_ATTRIBUTION_RE.search("「生産性が2倍になった」（2024年の調査より）")
+
 
 class TestJapaneseSentenceSplit:
     def test_split_on_japanese_punctuation(self):

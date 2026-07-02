@@ -8,7 +8,7 @@ Configuration via environment variables:
   GEO_LLM_API_KEY   — API key (falls back to provider-specific env vars)
   GEO_LLM_MODEL     — model name (provider default if not set)
 
-Requires: pip install utsushi[llm] (except Perplexity)
+Requires: pip install -e '.[llm]' (except Perplexity)
 """
 
 from __future__ import annotations
@@ -135,7 +135,7 @@ def _query_openai(prompt: str, *, system: str, api_key: str, model: str, max_tok
             ChatCompletionUserMessageParam,
         )
     except ImportError:
-        return LLMResponse(error="openai not installed (pip install utsushi[llm])")
+        return LLMResponse(error="openai not installed (pip install -e '.[llm]')")
 
     try:
         client = OpenAI(api_key=api_key, timeout=_LLM_TIMEOUT)
@@ -162,7 +162,7 @@ def _query_anthropic(prompt: str, *, system: str, api_key: str, model: str, max_
     try:
         from anthropic import Anthropic
     except ImportError:
-        return LLMResponse(error="anthropic not installed (pip install utsushi[llm])")
+        return LLMResponse(error="anthropic not installed (pip install -e '.[llm]')")
 
     try:
         client = Anthropic(api_key=api_key, timeout=_LLM_TIMEOUT)
@@ -231,7 +231,7 @@ def _query_groq(prompt: str, *, system: str, api_key: str, model: str, max_token
             ChatCompletionUserMessageParam,
         )
     except ImportError:
-        return LLMResponse(error="groq not installed (pip install utsushi[dev])")
+        return LLMResponse(error="groq not installed (pip install -e '.[dev]')")
 
     try:
         client = Groq(api_key=api_key, timeout=_LLM_TIMEOUT)
